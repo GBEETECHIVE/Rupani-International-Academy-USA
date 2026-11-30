@@ -113,13 +113,19 @@ export function SiteFooter() {
                     <li key={link}>
                       <Link
                         href={
-                          group.title === "Programmes"
-                            ? "#programmes"
-                            : group.title === "Learning"
-                              ? "#learning"
-                              : group.title === "Admissions"
-                                ? "#contact"
-                                : "#our-story"
+                          link === "Our story"
+                            ? "/our-story"
+                            : link === "Our community"
+                              ? "/our-community"
+                            : link === "Our campus"
+                              ? "/campus-life"
+                            : group.title === "Programmes"
+                              ? "/programmes"
+                              : group.title === "Learning"
+                                ? "/learning"
+                                : group.title === "Admissions"
+                                  ? "#contact"
+                                  : "#our-story"
                         }
                         className="text-sm leading-5 text-white/70 transition-colors hover:text-white"
                       >

@@ -5,5 +5,61 @@
   --color-gold: #c99a3b;
   --color-paper: #faf8f2;
   --color-soft-blue: #e8f0ef;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-display: var(--font-poppins), sans-serif;
+}
+
+@keyframes story-orb-drift-right {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2.5rem);
+  }
+}
+
+@keyframes story-orb-drift-left {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2.5rem);
+  }
+}
+
+@keyframes story-orb-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14%,
+  28% {
+    transform: scale(1.08);
+  }
+  21%,
+  35% {
+    transform: scale(1);
+  }
+}
+
+.story-orb--right {
+  animation: story-orb-drift-right 12s ease-in-out infinite;
+}
+
+.story-orb--left {
+  animation: story-orb-drift-left 14s ease-in-out infinite;
+}
+
+.story-orb--pulse {
+  animation: story-orb-heartbeat 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-orb--right,
+  .story-orb--left,
+  .story-orb--pulse {
+    animation: none;
+  }
 }

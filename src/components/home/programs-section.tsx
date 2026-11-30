@@ -3,28 +3,28 @@ import Link from "next/link";
 
 const programmes = [
   {
-    abbreviation: "PYP",
-    title: "Primary Years Programme",
-    age: "Ages 3–12",
-    description: "Inquiry begins with wonder.",
+    grades: "Grades 1–5",
+    title: "Build strong foundations",
+    description:
+      "Students build essential skills in reading, writing, mathematics, and exploration through guided learning, creative projects, experiments, and STEAM activities.",
     image: "/images/students-learning.png",
-    alt: "Young learners focused on a classroom activity",
+    alt: "A young learner building a colorful classroom project",
   },
   {
-    abbreviation: "MYP",
-    title: "Middle Years Programme",
-    age: "Ages 11–16",
-    description: "Connect ideas to real life.",
+    grades: "Grades 6–10",
+    title: "Connect learning to life",
+    description:
+      "Students explore real-world challenges through interdisciplinary projects, research, and hands-on learning across science, technology, humanities, and the arts.",
     image: "/images/student-classroom.png",
-    alt: "Students learning together in class",
+    alt: "Students collaborating on a hands-on robotics project",
   },
   {
-    abbreviation: "DP",
-    title: "Diploma Programme",
-    age: "Ages 16–19",
-    description: "Prepare for university and beyond.",
+    grades: "Grades 11–12",
+    title: "Prepare for what comes next",
+    description:
+      "Students deepen their academic knowledge, explore future pathways, and develop independence to pursue college, university, careers, entrepreneurship, technical education, and service.",
     image: "/images/dp-class.png",
-    alt: "Students spending time together outdoors",
+    alt: "A graduate celebrating an academic milestone",
   },
 ];
 
@@ -38,10 +38,13 @@ export function ProgramsSection() {
               THE RUPANI EXPERIENCE
             </p>
             <h2 className="font-display text-3xl leading-tight sm:text-4xl">
-             The IB Programmes
+              Our Programmes
             </h2>
             <p className="mt-3 max-w-sm text-sm leading-6 text-[#363636]">
-              A continuum of internationally recognized programmes that develop curious, knowledgeable and caring young people who make a positive difference in their communities and the world.
+              At Rupani Academy, learning combines academic excellence,
+              curiosity, creativity, and real-world skills. Our programs
+              integrate inquiry-based learning, STEAM, technical education,
+              and essential life skills to prepare students for the future.
             </p>
             <Link
               href="#learning"
@@ -54,8 +57,8 @@ export function ProgramsSection() {
           <div className="grid gap-4 sm:grid-cols-3">
             {programmes.map((programme) => (
               <article
-                key={programme.abbreviation}
-                className="overflow-hidden rounded-xl bg-white shadow-sm transition-transform hover:-translate-y-1"
+                key={programme.grades}
+                className="h-full overflow-hidden rounded-xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="relative h-36 sm:h-32 lg:h-36">
                   <Image
@@ -67,16 +70,13 @@ export function ProgramsSection() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="font-display text-lg font-bold leading-none text-[#363636]">
-                    {programme.abbreviation}
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#C79C47]">
+                    {programme.grades}
                   </p>
                   <h3 className="mt-2 text-sm font-bold leading-snug text-ink">
                     {programme.title}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-[#363636]">
-                    {programme.age}
-                  </p>
-                  <p className="mt-2 text-sm leading-5 text-[#363636]">
+                  <p className="mt-2 text-sm leading-6 text-[#363636]">
                     {programme.description}
                   </p>
                 </div>

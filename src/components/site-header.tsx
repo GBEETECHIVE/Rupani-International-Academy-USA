@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 const navigation = [
-  { label: "Our story", href: "#our-story" },
-  { label: "Programmes", href: "#programmes" },
-  { label: "Learning", href: "#learning" },
-  { label: "Campus life", href: "#campus" },
-  { label: "Our community", href: "#community" },
+  { label: "Our story", href: "/our-story" },
+  { label: "Programmes", href: "/programmes" },
+  { label: "Learning", href: "/learning" },
+  { label: "Campus life", href: "/campus-life" },
+  { label: "Our community", href: "/our-community" },
   { label: "Admissions", href: "#admissions" },
   { label: "News", href: "#stories" },
 ];
