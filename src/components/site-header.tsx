@@ -37,7 +37,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 text-[9px] font-semibold uppercase tracking-wide text-ink/70 lg:flex">
           <span className="h-7 w-px bg-ink/15" />
           <p>
-            The IB authorized school
+            The IB inspired Education 
             <br />
             Houston, USA
           </p>

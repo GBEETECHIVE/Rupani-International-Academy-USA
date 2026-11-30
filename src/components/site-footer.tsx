@@ -1,33 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const footerGroups = [
-  {
-    title: "About",
-    links: ["Our story", "Our values", "Our campus", "Our community"],
-  },
-  {
-    title: "Programmes",
-    links: [
-      "Primary Years Programme",
-      "Middle Years Programme",
-      "Diploma Programme",
-      "The IB advantage",
-    ],
-  },
-  {
-    title: "Learning",
-    links: [
-      "Academic excellence",
-      "Wellbeing & belonging",
-      "Leadership & service",
-      "Service learning",
-    ],
-  },
-  {
-    title: "Admissions",
-    links: ["How to apply", "Tuition & financial aid", "Visit us", "FAQs"],
-  },
+const footerLinks = [
+  { label: "Our Story", href: "/our-story" },
+  { label: "Programmes", href: "/programmes" },
+  { label: "Learning", href: "/learning" },
+  { label: "Campus Life", href: "/campus-life" },
+  { label: "Our community", href: "/our-community" },
+  { label: "Admissions", href: "#admissions" },
+  { label: "News", href: "/#stories" },
 ];
 
 export function SiteFooter() {
@@ -42,7 +23,7 @@ export function SiteFooter() {
             Your Future Starts Here.
           </h2>
           <p className="mt-3 max-w-lg text-xs leading-5 text-white/70">
-            Discover an inclusive IB learning community in Houston. Connect
+            Discover an inclusive IB inspired learning community in Houston. Connect
             with our admissions team and plan your campus visit.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -101,40 +82,16 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer navigation"
-            className="grid grid-cols-2 gap-6 sm:grid-cols-4"
+            className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"
           >
-            {footerGroups.map((group) => (
-              <div key={group.title}>
-                <h3 className="mb-3 text-[9px] font-bold uppercase tracking-[0.14em] text-gold">
-                  {group.title}
-                </h3>
-                <ul className="space-y-2">
-                  {group.links.map((link) => (
-                    <li key={link}>
-                      <Link
-                        href={
-                          link === "Our story"
-                            ? "/our-story"
-                            : link === "Our community"
-                              ? "/our-community"
-                            : link === "Our campus"
-                              ? "/campus-life"
-                            : group.title === "Programmes"
-                              ? "/programmes"
-                              : group.title === "Learning"
-                                ? "/learning"
-                                : group.title === "Admissions"
-                                  ? "#contact"
-                                  : "#our-story"
-                        }
-                        className="text-sm leading-5 text-white/70 transition-colors hover:text-white"
-                      >
-                        {link}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {footerLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-sm font-semibold leading-5 text-gold underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              >
+                {link.label}
+              </Link>
             ))}
           </nav>
         </div>
@@ -167,7 +124,35 @@ export function SiteFooter() {
 
         <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[9px] text-white/50 sm:flex-row sm:justify-between">
           <p>© 2026 Rupani International Academy, USA</p>
-          <p>Privacy policy <span className="mx-1.5">|</span> Terms of use</p>
+          <p>
+            <Link
+              href="/privacy-policy"
+              className="text-gold underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              Privacy policy
+            </Link>
+            <span className="mx-1.5">|</span>
+            <Link
+              href="/terms-of-use"
+              className="text-gold underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              Terms of use
+            </Link>
+          </p>
+        </div>
+
+        <div className="mx-auto mt-4 max-w-7xl border-t border-dashed border-white/25 pt-4 text-center text-base text-white/50">
+          <p>
+            Developed by{" "}
+            <a
+              href="https://gbeetechive.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              GBeeTechive
+            </a>
+          </p>
         </div>
       </div>
     </footer>
