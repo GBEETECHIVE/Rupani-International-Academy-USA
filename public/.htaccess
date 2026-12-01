@@ -1,0 +1,30 @@
+# Rupani International Academy USA — static export (Next.js `output: "export"`)
+#
+# This lives in public/ so `next build` copies it into out/ on every build.
+# Do not create it in out/ by hand: `next build` wipes that directory.
+#
+# Scoped to this document root only. Every directive is wrapped in <IfModule>
+# so it degrades harmlessly if a module is not enabled on the host.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml \
+    application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Hashed build output is immutable.
+  <FilesMatch "\.(js|css|woff2)$">
+    ExpiresDefault "access plus 1 year"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|svg|ico)$">
+    ExpiresDefault "access plus 30 days"
+  </FilesMatch>
+  # HTML must revalidate so content edits go live on the next deploy.
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+  </FilesMatch>
+</IfModule>

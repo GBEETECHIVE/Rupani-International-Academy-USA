@@ -1,0 +1,124 @@
+name: Deploy to rupaniacademyusa.com
+
+# Builds the static export and rsyncs it to the domain's document root on the
+# shared cPanel host. The site is plain HTML/CSS/JS behind Apache - no Node
+# process runs on the server - so a file sync is the whole deployment.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never let two deploys write to the document root at once. Queue instead of
+# cancelling: a cancelled deploy could leave the live site half-synced.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          # Matches the Node the server itself runs (v22.23.1).
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      # Fail here rather than syncing a broken tree to the live site.
+      - name: Verify the export looks complete
+        run: |
+          set -euo pipefail
+          test -d out || { echo "::error::out/ was not produced - is output:'export' set in next.config.ts?"; exit 1; }
+          test -f out/index.html || { echo "::error::out/index.html missing"; exit 1; }
+          test -f out/404.html || { echo "::error::out/404.html missing"; exit 1; }
+          # .htaccess lives in public/ so the build copies it. Without it the
+          # live site silently loses gzip and cache headers.
+          test -f out/.htaccess || { echo "::error::out/.htaccess missing - it must live in public/.htaccess"; exit 1; }
+          for page in our-story programmes learning campus-life our-community school-interest-form; do
+            test -f "out/$page/index.html" || { echo "::error::out/$page/index.html missing"; exit 1; }
+          done
+          echo "export OK - $(find out -type f | wc -l) files, $(du -sh out | cut -f1)"
+
+      - name: Configure SSH
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pinned host key: without this, rsync would either prompt or accept
+          # any key, which would let a spoofed host receive the deploy.
+          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy to the document root
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+
+          SSH_CMD="ssh -i ~/.ssh/deploy_key -p ${SSH_PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts"
+
+          # Refuse to deploy unless the target really is this domain's document
+          # root. Several other live sites share this account, and a wrong path
+          # here would overwrite one of them.
+          ACTUAL=$($SSH_CMD "${SSH_USER}@${SSH_HOST}" \
+            "uapi DomainInfo single_domain_data domain=rupaniacademyusa.com 2>/dev/null | grep -i documentroot | sed 's/.*documentroot: //' | tr -d ' '")
+          if [ "$ACTUAL" != "$DEPLOY_PATH" ]; then
+            echo "::error::DEPLOY_PATH is '${DEPLOY_PATH}' but cPanel reports '${ACTUAL}' - refusing to deploy"
+            exit 1
+          fi
+          echo "document root confirmed: ${ACTUAL}"
+
+          # --delete removes files dropped from the build, so renamed assets do
+          # not accumulate. The two excludes are cPanel's own directories:
+          # .well-known holds the SSL renewal challenge, cgi-bin is scaffolding.
+          # Excluded paths are protected from --delete by default.
+          rsync -az --delete \
+            --exclude='.well-known/' \
+            --exclude='cgi-bin/' \
+            --chmod=D755,F644 \
+            -e "$SSH_CMD" \
+            out/ "${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/"
+
+          echo "synced"
+
+      - name: Verify the live site
+        run: |
+          set -euo pipefail
+          BASE="https://rupaniacademyusa.com"
+          fail=0
+          for path in / /our-story/ /programmes/ /learning/ /campus-life/ /our-community/ /school-interest-form/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${BASE}${path}")
+            echo "${code}  ${path}"
+            [ "$code" = "200" ] || fail=1
+          done
+          # The custom 404 proves .htaccess was applied.
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${BASE}/this-should-not-exist/")
+          echo "${code}  /this-should-not-exist/ (expect 404)"
+          [ "$code" = "404" ] || fail=1
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::live site verification failed"
+            exit 1
+          fi
+          echo "all routes healthy"
+
+      - name: Remove deploy credentials
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
