@@ -55,7 +55,7 @@ export function CommunitySection() {
               <p className="mt-1 text-sm leading-5 text-[#363636]">
                 We nurture intellectual growth, cultural identity, and spiritual
                 purpose to inspire responsible global citizens. Through Rupani
-                Academy Houston, we aim to create an IB-guided Grade 1-12
+                Academy Houston, we aim to create an IB-inspired Grade 1-12
                 learning pathway that empowers individuals and strengthens
                 communities.
               </p>

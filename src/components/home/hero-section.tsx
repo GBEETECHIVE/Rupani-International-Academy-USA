@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const highlights = [
-  "IB World School Authorized",
+  "Inspired Education",
   "Diversity & Inclusion",
   "Inquiry-Based Learning",
   "Wellbeing & Belonging",

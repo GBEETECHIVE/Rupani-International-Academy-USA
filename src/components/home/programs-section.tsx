@@ -89,12 +89,12 @@ export function ProgramsSection() {
       <div className="bg-ink px-6 py-5 text-white sm:px-10 lg:px-12">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
           {[
-            ["IB", "Authorized school"],
-            ["500+", "Students"],
-            ["60+", "Nationalities"],
-            ["1:8", "Teacher–student ratio"],
-            ["100%", "IB-aligned curriculum"],
-            ["Houston", "A global learning hub"],
+            ["Academic Excellence","Building Strong Foundations"],
+            ["Future-Ready Skills","Preparing for Tomorrow"],
+            ["Critical Thinking","Question, Analyze & Create"],
+            ["Digital Literacy","Navigating a Connected World"],
+            ["STEAM", "Creativity Meets Innovation"],
+            ["Holistic", "Mind, Body & Character"],
           ].map(([value, label]) => (
             <div key={label} className="border-l border-white/15 pl-4 first:border-0 first:pl-0">
               <dt className="font-display text-lg font-bold text-gold">{value}</dt>
