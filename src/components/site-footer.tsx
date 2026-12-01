@@ -8,7 +8,7 @@ const footerLinks = [
   { label: "Campus Life", href: "/campus-life" },
   { label: "Our community", href: "/our-community" },
   { label: "Admissions", href: "#admissions" },
-  { label: "News", href: "/#stories" },
+  // { label: "News", href: "/#stories" },
 ];
 
 export function SiteFooter() {
