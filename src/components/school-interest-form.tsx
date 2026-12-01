@@ -22,6 +22,17 @@ const interestOptions = [
   "Scholarship Info",
 ];
 
+const childAgeOptions = [
+  { value: "under-1", label: "Under 1 year" },
+  ...Array.from({ length: 18 }, (_, index) => {
+    const age = index + 1;
+    return {
+      value: String(age),
+      label: `${age} ${age === 1 ? "year" : "years"}`,
+    };
+  }),
+];
+
 const labelClassName = "block text-[13px] font-semibold text-ink";
 
 const inputBase =
@@ -59,6 +70,7 @@ type Status = "idle" | "sending" | "success" | "fallback" | "error";
 
 export default function InterestForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [childCount, setChildCount] = useState(1);
   const [error, setError] = useState("");
   const [gmailUrl, setGmailUrl] = useState("");
 
@@ -75,23 +87,29 @@ export default function InterestForm() {
 
     const get = (k: string) => String(d.get(k) || "").trim() || "-";
     const interests = d.getAll("interests").map(String).join(", ") || "-";
+    const childAges: Record<string, string> = {};
+    for (let index = 0; index < childCount; index += 1) {
+      childAges[`Child ${index + 1} Age`] = get(`child-${index + 1}-age`);
+    }
 
     const data = {
       "Parent / Guardian Name": get("guardian-name"),
-      "Student Name": get("student-name"),
-      "Date of Birth / Age": get("birth-age"),
+      "Number of Children": String(childCount),
+      ...childAges,
       "Grade Applying For": get("grade"),
       "Current School": get("current-school"),
       "Phone / WhatsApp": get("phone"),
       Email: get("email"),
-      "Area / Location": get("location"),
+      "Address": get("location"),
+      Country: get("country"),
+      "ZIP / Postal Code": get("postal-code"),
       "How they heard about us": get("referral"),
       "Interested in": interests,
       "Preferred Time to Contact": get("preferred-time"),
       Message: get("message"),
     };
 
-    const subject = `New school interest: ${data["Student Name"]} (${data["Grade Applying For"]})`;
+    const subject = `New school interest: ${childCount} child${childCount === 1 ? "" : "ren"} (${data["Grade Applying For"]})`;
 
     try {
       const res = await fetch(ENDPOINT, {
@@ -153,8 +171,8 @@ export default function InterestForm() {
           id="family-heading"
           className="font-display text-[22px] font-bold leading-tight text-ink"
         >
-          <span className="mr-2.5">01</span>
-          Your family
+          {/* <span className="mr-2.5">01</span> */}
+          Parent/Guardian & Student Details
         </h2>
         <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
           <FormInput
@@ -162,16 +180,53 @@ export default function InterestForm() {
             label="Parent / Guardian Name:"
             placeholder="Enter parent or guardian’s full name"
           />
-          <FormInput
-            id="student-name"
-            label="Student Name:"
-            placeholder="Enter student’s full name"
-          />
-          <FormInput
-            id="birth-age"
-            label="Date of Birth / Age:"
-            placeholder="DD / MM / YYYY or age in years"
-          />
+          <label htmlFor="child-count" className={labelClassName}>
+            Number of Children:
+            <select
+              id="child-count"
+              name="child-count"
+              value={childCount}
+              onChange={(event) => setChildCount(Number(event.target.value))}
+              required
+              className={`${inputBase} h-[41px] font-normal`}
+            >
+              {[1, 2, 3, 4, 5].map((count) => (
+                <option key={count} value={count}>
+                  {count}
+                </option>
+              ))}
+            </select>
+          </label>
+          {Array.from({ length: childCount }, (_, index) => {
+            const childNumber = index + 1;
+            const ageId = `child-${childNumber}-age`;
+
+            return (
+              <label
+                key={ageId}
+                htmlFor={ageId}
+                className={labelClassName}
+              >
+                Child {childNumber} Age:
+                <select
+                  id={ageId}
+                  name={ageId}
+                  required
+                  defaultValue=""
+                  className={`${inputBase} h-[41px] font-normal`}
+                >
+                  <option value="" disabled>
+                    Select age
+                  </option>
+                  {childAgeOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            );
+          })}
           <FormInput
             id="grade"
             label="Grade Applying For:"
@@ -195,8 +250,8 @@ export default function InterestForm() {
           id="contact-heading"
           className="font-display text-[22px] font-bold leading-tight text-ink"
         >
-          <span className="mr-2.5">02</span>
-          How can we reach you?
+          {/* <span className="mr-2.5">02</span> */}
+          Let&apos;s Stay in Touch
         </h2>
         <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
           <FormInput
@@ -215,10 +270,20 @@ export default function InterestForm() {
           <div className="sm:col-span-2">
             <FormInput
               id="location"
-              label="Area / Location:"
-              placeholder="Your area, city or neighbourhood"
+              label="Address:"
+              placeholder="Enter your street address, city, and state"
             />
           </div>
+          <FormInput
+            id="country"
+            label="Country:"
+            placeholder="Enter your country"
+          />
+          <FormInput
+            id="postal-code"
+            label="ZIP / Postal Code:"
+            placeholder="Enter your ZIP or postal code"
+          />
         </div>
 
         <fieldset className="mt-6">
