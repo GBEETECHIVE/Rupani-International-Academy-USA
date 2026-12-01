@@ -51,7 +51,7 @@ export default function OurStoryPage() {
             </header>
 
             <div className="mx-auto mt-8 grid max-w-4xl items-start gap-4 sm:mt-10 md:grid-cols-3">
-              <article className="rounded-2xl bg-[#111c91] p-5 text-white shadow-[0_12px_24px_rgba(12,24,70,0.22)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_34px_rgba(12,24,70,0.3)] motion-reduce:transition-none md:-rotate-1 md:p-4 lg:p-5">
+              <article className="rounded-2xl bg-[#eaf0ff] p-5 text-[#111c91] shadow-[0_12px_24px_rgba(12,24,70,0.22)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:rotate-1 hover:shadow-[0_20px_34px_rgba(12,24,70,0.3)] motion-reduce:transition-none md:-rotate-1 md:hover:rotate-1 md:p-4 lg:p-5">
                 <p className="font-sans text-[15px] leading-[1.65]">
                   We believe human potential begins to unfold from conception.
                   It grows through the care a child receives, the questions
@@ -63,7 +63,7 @@ export default function OurStoryPage() {
                 </p>
               </article>
 
-              <article className="rounded-2xl bg-[#c50831] p-5 text-white shadow-[0_12px_24px_rgba(12,24,70,0.22)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_34px_rgba(12,24,70,0.3)] motion-reduce:transition-none md:mt-3 md:rotate-1 md:p-4 lg:p-5">
+              <article className="rounded-2xl bg-[#fff0f3] p-5 text-[#a00119] shadow-[0_12px_24px_rgba(12,24,70,0.22)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:-rotate-1 hover:shadow-[0_20px_34px_rgba(12,24,70,0.3)] motion-reduce:transition-none md:mt-3 md:rotate-1 md:hover:-rotate-1 md:p-4 lg:p-5">
                 <p className="font-sans text-[15px] leading-[1.65]">
                   Yet a beginning is only the first page. Children need a
                   continuous journey of care, discovery, and learning as they
@@ -76,7 +76,7 @@ export default function OurStoryPage() {
                 </p>
               </article>
 
-              <article className="rounded-2xl bg-[#805400] p-5 text-white shadow-[0_12px_24px_rgba(12,24,70,0.22)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_34px_rgba(12,24,70,0.3)] motion-reduce:transition-none md:-rotate-1 md:p-4 lg:p-5">
+              <article className="rounded-2xl bg-[#fff4df] p-5 text-[#805400] shadow-[0_12px_24px_rgba(12,24,70,0.22)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:rotate-1 hover:shadow-[0_20px_34px_rgba(12,24,70,0.3)] motion-reduce:transition-none md:-rotate-1 md:hover:rotate-1 md:p-4 lg:p-5">
                 <p className="font-sans text-[15px] leading-[1.65]">
                   Along this journey, we hope to nurture inquirers whose
                   questions keep wonder alive; knowledgeable learners who look
