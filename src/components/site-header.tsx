@@ -7,6 +7,7 @@ const navigation = [
   { label: "Learning", href: "/learning" },
   { label: "Campus life", href: "/campus-life" },
   { label: "Our community", href: "/our-community" },
+  { label: "Contact Us", href: "/contact-us" },
   { label: "Admissions", href: "#admissions" },
   // { label: "News", href: "#stories" },
 ];

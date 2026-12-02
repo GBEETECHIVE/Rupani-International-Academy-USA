@@ -206,7 +206,7 @@ export default function ProgrammesPage() {
                   "Reading and writing",
                   "Mathematics",
                   "Creative projects and collaboration",
-                  "Science, technology, engineering, arts, and mathematics",
+                  "Science, technology, engineering, arts",
                 ].map((area) => (
                   <li
                     key={area}

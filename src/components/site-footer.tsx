@@ -7,8 +7,8 @@ const footerLinks = [
   { label: "Learning", href: "/learning" },
   { label: "Campus Life", href: "/campus-life" },
   { label: "Our community", href: "/our-community" },
+  { label: "Contact Us", href: "/contact-us" },
   { label: "Admissions", href: "#admissions" },
-  // { label: "News", href: "/#stories" },
 ];
 
 export function SiteFooter() {
@@ -28,13 +28,13 @@ export function SiteFooter() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="#contact"
+              href="/school-interest-form"
               className="rounded-full bg-gold px-5 py-3 text-sm font-bold uppercase tracking-wide text-ink transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Apply now <span aria-hidden="true">→</span>
             </Link>
             <Link
-              href="#contact"
+              href="/contact-us"
               className="rounded-full border border-white/50 px-5 py-3 text-sm font-bold uppercase tracking-wide transition-colors hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Schedule a visit
@@ -70,14 +70,6 @@ export function SiteFooter() {
                 className="object-contain p-1"
               />
             </span>
-            {/* <span className="font-display text-sm font-bold leading-tight">
-              Rupani
-              <br />
-              International Academy
-              <span className="mt-1 block font-sans text-[8px] font-medium uppercase tracking-[0.12em] text-gold">
-                Houston, Texas, USA
-              </span>
-            </span> */}
           </Link>
 
           <nav
@@ -102,28 +94,49 @@ export function SiteFooter() {
         >
           <div>
             <h3 className="mb-2 text-[9px] font-bold uppercase tracking-[0.14em] text-gold">
-              Contact
+              Address
             </h3>
             <p className="text-[10px] leading-4 text-white/70">
-              Houston, Texas, USA
-              <br />
-              Admissions enquiries welcome
+              14602 Presidio Square Boulevard,<br />
+               Houston Texas
             </p>
+            <a
+              href="tel:+17137775059"
+              className="mt-2 block text-[10px] leading-4 text-white/70 underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              +1 713-777-5059
+            </a>
           </div>
           <div>
             <h3 className="mb-2 text-[9px] font-bold uppercase tracking-[0.14em] text-gold">
               Follow our community
             </h3>
             <p className="text-[10px] text-white/70">
-              Instagram <span className="mx-1.5 text-white/30">·</span> LinkedIn{" "}
+              Instagram <span className="mx-1.5 text-white/30">·</span>{" "}
+              <a
+                href="https://www.linkedin.com/company/rupani-academy-houston/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                LinkedIn
+              </a>{" "}
               <span className="mx-1.5 text-white/30">·</span> YouTube{" "}
-              <span className="mx-1.5 text-white/30">·</span> Facebook
+              <span className="mx-1.5 text-white/30">·</span>{" "}
+              <a
+                href="https://www.facebook.com/profile.php?id=61596603193717"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                Facebook
+              </a>
             </p>
           </div>
         </div>
 
         <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[9px] text-white/50 sm:flex-row sm:justify-between">
-          <p>© 2026 Rupani International Academy, USA</p>
+          <p>© 2026 Rupani Academy Houston</p>
           <p>
             <Link
               href="/privacy-policy"
