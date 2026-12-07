@@ -35,7 +35,7 @@ export function LearningSection() {
         <h2 className="font-display text-3xl leading-tight sm:text-4xl">
           An IB-inspired way of learning
         </h2>
-        <p className="mt-2 max-w-2xl text-xs leading-5 text-ink/60">
+        <p className="mt-2 max-w-2xl text-[15px] leading-5 text-ink/60">
           An inquiry-led approach connects strong academic foundations with the
           capabilities students need to thrive in a changing world.
         </p>
@@ -50,7 +50,7 @@ export function LearningSection() {
                 <h3 className="font-display text-lg font-bold">
                   {principle.title}
                 </h3>
-                <p className="mt-2 max-w-md text-[10px] leading-5 text-ink/60">
+                <p className="mt-2 w-full text-[14px] leading-5 text-ink/60">
                   {principle.description}
                 </p>
               </div>

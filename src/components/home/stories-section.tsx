@@ -60,7 +60,7 @@ export function StoriesSection() {
                   {story.title}
                 </h3>
                 <Link
-                  href="#admissions"
+                  href="#"
                   className="mt-3 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   Read story <span aria-hidden="true">→</span>

@@ -2,13 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 const footerLinks = [
+  { label: "About Us", href: "/about-us" },
   { label: "Our Story", href: "/our-story" },
   { label: "Programmes", href: "/programmes" },
   { label: "Learning", href: "/learning" },
   { label: "Campus Life", href: "/campus-life" },
   { label: "Our community", href: "/our-community" },
+  { label: "Career", href: "/career" },
   { label: "Contact Us", href: "/contact-us" },
-  { label: "Admissions", href: "#admissions" },
+  // { label: "Admissions", href: "#admissions" },
 ];
 
 export function SiteFooter() {
