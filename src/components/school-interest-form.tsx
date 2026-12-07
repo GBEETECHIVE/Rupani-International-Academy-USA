@@ -43,7 +43,7 @@ function FormInput({
   label,
   placeholder,
   type = "text",
-  required = false,
+  required = true,
 }: {
   id: string;
   label: string;
@@ -54,6 +54,11 @@ function FormInput({
   return (
     <label htmlFor={id} className={labelClassName}>
       {label}
+      {required && (
+        <span aria-hidden="true" className="ml-1 text-red-600">
+          *
+        </span>
+      )}
       <input
         id={id}
         name={id}
@@ -82,11 +87,19 @@ export default function InterestForm() {
     // Honeypot: real visitors never fill this hidden field
     if (d.get("_honey")) return;
 
+    const selectedInterests = d.getAll("interests").map(String);
+    if (selectedInterests.length === 0) {
+      setError("Please select at least one area of interest.");
+      setStatus("error");
+      form.querySelector<HTMLInputElement>('input[name="interests"]')?.focus();
+      return;
+    }
+
     setStatus("sending");
     setError("");
 
     const get = (k: string) => String(d.get(k) || "").trim() || "-";
-    const interests = d.getAll("interests").map(String).join(", ") || "-";
+    const interests = selectedInterests.join(", ");
     const childAges: Record<string, string> = {};
     for (let index = 0; index < childCount; index += 1) {
       childAges[`Child ${index + 1} Age`] = get(`child-${index + 1}-age`);
@@ -100,9 +113,11 @@ export default function InterestForm() {
       "Current School": get("current-school"),
       "Phone / WhatsApp": get("phone"),
       Email: get("email"),
-      "Address": get("location"),
+      "Street Address": get("street-address"),
+      City: get("city"),
+      "Province / State": get("province-state"),
       Country: get("country"),
-      "ZIP / Postal Code": get("postal-code"),
+      "Postal / ZIP Code": get("postal-code"),
       "How they heard about us": get("referral"),
       "Interested in": interests,
       "Preferred Time to Contact": get("preferred-time"),
@@ -182,6 +197,9 @@ export default function InterestForm() {
           />
           <label htmlFor="child-count" className={labelClassName}>
             Number of Children:
+            <span aria-hidden="true" className="ml-1 text-red-600">
+              *
+            </span>
             <select
               id="child-count"
               name="child-count"
@@ -208,6 +226,9 @@ export default function InterestForm() {
                 className={labelClassName}
               >
                 Child {childNumber} Age:
+                <span aria-hidden="true" className="ml-1 text-red-600">
+                  *
+                </span>
                 <select
                   id={ageId}
                   name={ageId}
@@ -267,27 +288,49 @@ export default function InterestForm() {
             type="email"
             required
           />
-          <div className="sm:col-span-2">
-            <FormInput
-              id="location"
-              label="Address:"
-              placeholder="Enter your street address, city, and state"
-            />
-          </div>
-          <FormInput
-            id="country"
-            label="Country:"
-            placeholder="Enter your country"
-          />
-          <FormInput
-            id="postal-code"
-            label="ZIP / Postal Code:"
-            placeholder="Enter your ZIP or postal code"
-          />
+          <fieldset className="sm:col-span-2">
+            <legend className={labelClassName}>
+              {/* <span aria-hidden="true" className="text-red-600">*</span> */}
+            </legend>
+            <div className="mt-1 grid gap-x-5 gap-y-4 sm:grid-cols-2">
+              <FormInput
+                id="street-address"
+                label="Street Address:"
+                placeholder="Enter your street address"
+                required
+              />
+              <FormInput
+                id="city"
+                label="City:"
+                placeholder="Enter your city"
+                required
+              />
+              <FormInput
+                id="province-state"
+                label="Province / State:"
+                placeholder="Enter your province or state"
+                required
+              />
+              <FormInput
+                id="country"
+                label="Country:"
+                placeholder="Enter your country"
+                required
+              />
+              <FormInput
+                id="postal-code"
+                label="Postal / ZIP Code:"
+                placeholder="Enter your postal or ZIP code"
+                required
+              />
+            </div>
+          </fieldset>
         </div>
 
         <fieldset className="mt-6">
-          <legend className={labelClassName}>How did you hear about us?</legend>
+          <legend className={labelClassName}>
+            How did you hear about us?
+          </legend>
           <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
             {referralOptions.map((option) => (
               <label
@@ -298,6 +341,7 @@ export default function InterestForm() {
                   type="radio"
                   name="referral"
                   value={option}
+                  required
                   className="size-3.5 accent-[#c99a3b]"
                 />
                 {option}
@@ -306,9 +350,11 @@ export default function InterestForm() {
           </div>
         </fieldset>
 
-        <fieldset className="mt-6">
+        <fieldset className="mt-6" aria-required="true">
           <div className="flex items-center justify-between gap-2 sm:pr-[75px]">
-            <legend className={labelClassName}>Interested In:</legend>
+            <legend className={labelClassName}>
+              Interested In:
+            </legend>
             <span className="text-[11px] text-[#778392]">
               Select all that apply
             </span>
@@ -336,17 +382,20 @@ export default function InterestForm() {
             id="preferred-time"
             label="Preferred Time to Contact:"
             placeholder="e.g. Weekdays, 3–5 pm — please include your time zone"
+            required={false}
           />
         </div>
 
         <label htmlFor="message" className={`${labelClassName} mt-5`}>
           Any Message / Question:
+          
           <textarea
             id="message"
             name="message"
             placeholder="Tell us what you would like to know..."
             rows={3}
             maxLength={5000}
+            required
             className={`${inputBase} min-h-[86px] resize-y py-3 font-normal`}
           />
         </label>
