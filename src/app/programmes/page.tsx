@@ -39,6 +39,16 @@ const lifeSkills = [
   "Responsible decision-making",
 ];
 
+const middleYearsSubjects = [
+  { subject: "English / Language and Literature", count: "1" },
+  { subject: "Language Acquisition", count: "1" },
+  { subject: "Individuals and Societies", count: "1" },
+  { subject: "Mathematics", count: "1" },
+  { subject: "Design / Technology", count: "1" },
+  { subject: "Arts", count: "1" },
+  { subject: "Physical and Health Education", count: "1" },
+];
+
 export default function ProgrammesPage() {
   return (
     <>
@@ -261,6 +271,62 @@ export default function ProgrammesPage() {
                 students research meaningful questions, share their findings,
                 and consider possible solutions.
               </p>
+
+              <section
+                aria-labelledby="middle-years-subjects"
+                className="mt-7 rounded-2xl border border-[#a00119]/10 bg-[#fffaf0] p-5 sm:p-6"
+              >
+                <div className="flex flex-wrap items-end justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#a00119]">
+                      Grade 6–10
+                    </p>
+                    <h3
+                      id="middle-years-subjects"
+                      className="mt-1 font-display text-xl font-semibold text-ink"
+                    >
+                      Subject areas
+                    </h3>
+                  </div>
+                  <span className="text-xs text-ink/55">
+                    Middle Years Programme
+                  </span>
+                </div>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {middleYearsSubjects.map(({ subject, count }) => (
+                    <li
+                      key={subject}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink/80"
+                    >
+                      <span>{subject}</span>
+                      <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-[#a00119]/10 px-2 text-xs font-bold text-[#a00119]">
+                        {count}
+                      </span>
+                    </li>
+                  ))}
+                  <li className="rounded-xl border border-ink/10 bg-white px-4 py-3">
+                    <div className="flex items-center justify-between gap-3 text-sm text-ink/80">
+                      <span>Sciences</span>
+                      <span className="text-xs font-semibold text-[#a00119]">
+                        1 each
+                      </span>
+                    </div>
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {["Biology", "Chemistry", "Physics"].map((science) => (
+                        <li
+                          key={science}
+                          className="rounded-full bg-soft-blue px-2.5 py-1 text-xs font-medium text-ink/75"
+                        >
+                          {science}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-xs leading-5 text-ink/55">
+                      With flexibility in the lower grades.
+                    </p>
+                  </li>
+                </ul>
+              </section>
 
               <div className="mt-7 grid gap-4 lg:grid-cols-2">
                 <article className="rounded-2xl bg-soft-blue p-5 transition-shadow hover:shadow-md sm:p-6">

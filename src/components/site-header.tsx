@@ -58,7 +58,7 @@ export function SiteHeader() {
           <span>Students</span>
           <span>Alumni</span>
           <Link href="/career" className="transition-colors hover:text-gold">
-            Careers
+            Career
           </Link>
         </div>
 

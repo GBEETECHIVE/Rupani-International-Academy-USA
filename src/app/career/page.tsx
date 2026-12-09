@@ -19,7 +19,7 @@ export default function CareerPage() {
             <div className="max-w-4xl">
               <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
                 {/* <span aria-hidden="true" className="h-px w-8 bg-[#a00119]" /> */}
-                Careers
+                Career
               </p>
               <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
                 Rupani Academy Houston
