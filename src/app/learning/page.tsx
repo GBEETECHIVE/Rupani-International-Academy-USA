@@ -73,7 +73,7 @@ export default function LearningPage() {
 
         <section
           id="knowledge-meets-life"
-          className="scroll-mt-32 bg-ink px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-12 lg:py-20"
+          className="scroll-mt-32 bg-ink px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-12 lg:py-15"
         >
           <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
             <div className="max-w-2xl">
@@ -136,7 +136,7 @@ export default function LearningPage() {
           </div>
         </section>
 
-        <section className="bg-soft-blue px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <section className="bg-soft-blue px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-15">
           <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             <figure className="group relative min-h-[280px] overflow-hidden rounded-3xl sm:min-h-[360px] lg:min-h-[440px]">
               <Image

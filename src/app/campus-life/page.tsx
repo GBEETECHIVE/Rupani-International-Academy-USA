@@ -36,7 +36,7 @@ export default function CampusLifePage() {
       <main>
         <section className="bg-ink text-white">
           <div className="mx-auto grid max-w-7xl items-center md:grid-cols-[1fr_1fr]">
-            <div className="px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+            <div className="px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-15">
               <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 {/* <span aria-hidden="true" className="h-px w-8 bg-gold" /> */}
                 Campus life
@@ -83,7 +83,7 @@ export default function CampusLifePage() {
 
         <section
           id="reflection-to-action"
-          className="scroll-mt-32 bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20"
+          className="scroll-mt-32 bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-15"
         >
           <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             <div className="max-w-2xl">
@@ -145,7 +145,7 @@ export default function CampusLifePage() {
           </div>
         </section>
 
-        <section className="bg-soft-blue px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <section className="bg-soft-blue px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-15">
           <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             <figure className="group relative min-h-[280px] overflow-hidden rounded-3xl sm:min-h-[360px] lg:min-h-[440px]">
               <Image

@@ -417,7 +417,7 @@ export default function ProgrammesPage() {
           </article>
         </section>
 
-        <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+        <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-15">
           <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#a00119]">

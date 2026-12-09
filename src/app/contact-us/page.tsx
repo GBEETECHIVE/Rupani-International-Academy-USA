@@ -15,7 +15,7 @@ export default function ContactUsPage() {
       <SiteHeader />
       <main>
         <section className="overflow-hidden bg-ink text-white">
-          <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-15">
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
               {/* <span aria-hidden="true" className="h-px w-8 bg-gold" /> */}
               Contact Us
@@ -30,7 +30,7 @@ export default function ContactUsPage() {
           </div>
         </section>
 
-        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-15">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
             <aside className="flex h-full flex-col gap-5">
               <div className="rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">

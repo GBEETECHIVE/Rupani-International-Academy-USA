@@ -137,7 +137,7 @@ export default function AboutUsPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="overflow-hidden bg-[#faf7ef] px-6 py-12 text-ink sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <section className="overflow-hidden bg-[#faf7ef] px-6 py-12 text-ink sm:px-10 sm:py-16 lg:px-12 lg:py-10">
           <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
             <div className="relative z-10">
               <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
@@ -214,7 +214,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-8">
           <div className="mx-auto max-w-7xl">
             <header className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
@@ -298,7 +298,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        <section className="bg-white px-6 py-14 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <section className="bg-white px-6 py-14 sm:px-10 sm:py-16 lg:px-12 lg:py-15">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
             <article className="rounded-3xl bg-[#eaf0ff] p-6 text-[#14235f] sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#111c91]">
