@@ -237,8 +237,8 @@ export default function ProgrammesPage() {
           id="grades-6-10"
           className="scroll-mt-32 bg-paper px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16"
         >
-          <article className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl bg-white shadow-sm md:grid-cols-[280px_minmax(0,1fr)]">
-            <div className="relative isolate order-1 flex flex-col justify-between overflow-hidden bg-[#a00119] p-6 text-white sm:p-8 lg:p-10 md:order-1">
+          <article className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl bg-white shadow-sm md:items-stretch md:grid-cols-[280px_minmax(0,1fr)]">
+            <div className="relative isolate order-1 flex flex-col justify-between overflow-hidden bg-[#a00119] p-6 text-white sm:p-8 lg:p-10 md:order-1 md:min-h-full">
               <span
                 aria-hidden="true"
                 className="absolute -bottom-12 -right-12 -z-10 size-48 rounded-full bg-white/5"
@@ -251,17 +251,52 @@ export default function ProgrammesPage() {
                   6–10
                 </p>
               </div>
-              <div className="mt-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fcbd03]">
-                  The middle years
+              <div className="my-8 flex flex-1 flex-col justify-center">
+                <p className="w-fit text-xs font-semibold uppercase tracking-[0.14em] text-white underline decoration-2 underline-offset-4 decoration-[#fcbd03]">
+                  Subject areas
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
-                  Connect learning to life
-                </h2>
+                <ul className="mt-4 space-y-2">
+                  {middleYearsSubjects.map(({ subject, count }) => (
+                    <li
+                      key={subject}
+                      className="flex items-start justify-between gap-2 text-xs leading-5 text-white/90"
+                    >
+                      <span>{subject}</span>
+                      <span
+                        className="shrink-0 rounded-full font-semibold bg-white/15 px-2 py-0.5 text-[11px] text-[#fcbd03]"
+                      >
+                        {count}
+                      </span>
+                    </li>
+                  ))}
+                  <li className="text-xs leading-5 text-white/90">
+                    <div className="flex items-start justify-between gap-2">
+                      <span>Sciences</span>
+                      <span
+                        style={{ fontWeight: 600 }}
+                        className="shrink-0 rounded-full bg-white/15 px-2 py-0.5 text-[11px] text-[#fcbd03]"
+                      >
+                        1 each
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] leading-5 text-white/70">
+                      Biology · Chemistry · Physics
+                    </p>
+                    <p className="text-[11px] leading-5 text-white/70">
+                      Flexible in lower grades
+                    </p>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            <div className="order-2 p-6 sm:p-8 lg:p-10 md:order-2">
+            <div className="order-2 flex flex-col p-6 sm:p-8 lg:p-10 md:order-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a00119]">
+                The middle years
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">
+                Connect learning to life
+              </h3>
               <p className="max-w-4xl text-base leading-7 text-ink/75">
                 As students grow, they deepen their understanding of subjects
                 and explore how ideas connect. They might investigate how a
@@ -272,64 +307,8 @@ export default function ProgrammesPage() {
                 and consider possible solutions.
               </p>
 
-              <section
-                aria-labelledby="middle-years-subjects"
-                className="mt-7 rounded-2xl border border-[#a00119]/10 bg-[#fffaf0] p-5 sm:p-6"
-              >
-                <div className="flex flex-wrap items-end justify-between gap-2">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#a00119]">
-                      Grade 6–10
-                    </p>
-                    <h3
-                      id="middle-years-subjects"
-                      className="mt-1 font-display text-xl font-semibold text-ink"
-                    >
-                      Subject areas
-                    </h3>
-                  </div>
-                  <span className="text-xs text-ink/55">
-                    Middle Years Programme
-                  </span>
-                </div>
-                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {middleYearsSubjects.map(({ subject, count }) => (
-                    <li
-                      key={subject}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink/80"
-                    >
-                      <span>{subject}</span>
-                      <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-[#a00119]/10 px-2 text-xs font-bold text-[#a00119]">
-                        {count}
-                      </span>
-                    </li>
-                  ))}
-                  <li className="rounded-xl border border-ink/10 bg-white px-4 py-3">
-                    <div className="flex items-center justify-between gap-3 text-sm text-ink/80">
-                      <span>Sciences</span>
-                      <span className="text-xs font-semibold text-[#a00119]">
-                        1 each
-                      </span>
-                    </div>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {["Biology", "Chemistry", "Physics"].map((science) => (
-                        <li
-                          key={science}
-                          className="rounded-full bg-soft-blue px-2.5 py-1 text-xs font-medium text-ink/75"
-                        >
-                          {science}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-2 text-xs leading-5 text-ink/55">
-                      With flexibility in the lower grades.
-                    </p>
-                  </li>
-                </ul>
-              </section>
-
-              <div className="mt-7 grid gap-4 lg:grid-cols-2">
-                <article className="rounded-2xl bg-soft-blue p-5 transition-shadow hover:shadow-md sm:p-6">
+              <div className="mt-7 grid flex-1 items-stretch gap-4 lg:auto-rows-fr lg:grid-cols-2">
+                <article className="flex h-full flex-col rounded-2xl bg-soft-blue p-5 transition-shadow hover:shadow-md sm:p-6">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#a00119]">
                     Create & discover
                   </span>
@@ -344,7 +323,7 @@ export default function ProgrammesPage() {
                     how to use it creatively, responsibly, and ethically.
                   </p>
                 </article>
-                <article className="rounded-2xl bg-[#e8f0ef] p-5 text-ink transition-shadow hover:shadow-lg sm:p-6">
+                <article className="flex h-full flex-col rounded-2xl bg-[#e8f0ef] p-5 text-ink transition-shadow hover:shadow-lg sm:p-6">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#a00119]">
                     Starting in Grade 8
                   </span>

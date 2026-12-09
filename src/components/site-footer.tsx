@@ -138,7 +138,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[9px] text-white/50 sm:flex-row sm:justify-between">
-          <p>© 2026 Rupani Academy Houston</p>
+          <p>© 2026 Rupani Academy USA</p>
           <p>
             <Link
               href="/privacy-policy"

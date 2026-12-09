@@ -4,9 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "About Us | Rupani Academy Houston",
+  title: "About Us | Rupani Academy USA",
   description:
-    "Discover Rupani Academy Houston's theory of change and distinctive Grade 1-12 learning journey.",
+    "Discover Rupani Academy USA's theory of change and distinctive Grade 1-12 learning journey.",
 };
 
 const distinctiveFeatures = [
@@ -149,7 +149,7 @@ export default function AboutUsPage() {
                 <span className="text-[#a00119]">OF CHANGE</span>
               </h1>
               <p className="mt-3 text-sm font-bold uppercase tracking-[0.14em] text-ink/60 sm:text-base">
-                Rupani Academy Houston, USA
+                Rupani Academy USA
               </p>
               <blockquote className="mt-7 border-l-2 border-gold pl-5">
                 <p className="font-display text-xl italic leading-snug sm:text-2xl">
@@ -193,7 +193,7 @@ export default function AboutUsPage() {
                   </p>
                 </figcaption>
               </figure>
-              <figure className="absolute bottom-0 right-0 h-32 w-40 overflow-hidden rounded-2xl border-4 border-[#faf7ef] shadow-lg sm:h-40 sm:w-52">
+              <figure className="absolute bottom-0 -right-8 h-32 w-40 overflow-hidden rounded-2xl border-4 border-[#faf7ef] shadow-lg sm:-right-12 sm:h-40 sm:w-52">
                 <Image
                   src="/images/student-voices.png"
                   alt="Students collaborating on a hands-on learning project"
@@ -496,7 +496,7 @@ export default function AboutUsPage() {
                 Preparing a generation to shape a better future
               </h2>
               <p className="mt-5 text-[15px] leading-7 text-ink/70 sm:text-base">
-                At Rupani Academy Houston, we are preparing a generation that
+                At Rupani Academy USA, we are preparing a generation that
                 is academically accomplished, professionally prepared, socially
                 responsible, and empowered to shape a better future.
               </p>

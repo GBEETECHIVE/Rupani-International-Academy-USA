@@ -13,11 +13,11 @@ export function AboutSection() {
               About
             </p>
             <h2 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">
-              Rupani Academy Houston
+              Rupani Academy USA
             </h2>
             <div className="mt-4 space-y-3 text-sm leading-[1.65] text-[#363636]">
               <p>
-                Rupani Academy Houston stems from Rupani Development
+                Rupani Academy USA stems from Rupani Development
                 Initiatives&apos; belief that every child deserves the chance
                 to explore their potential and contribute to the world. This
                 vision thrives in Rupani Academies worldwide and now extends to

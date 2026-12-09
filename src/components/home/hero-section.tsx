@@ -17,7 +17,7 @@ export function HeroSection() {
       <div className="grid min-h-[440px] lg:grid-cols-[0.88fr_1.12fr]">
         <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12 xl:px-16">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-            RUPANI ACADEMY HOUSTON
+            RUPANI ACADEMY USA
           </p>
           <h1 className="max-w-xl font-display text-4xl leading-[1.08] sm:text-5xl xl:text-[3.55rem]">
             Nurturing great minds for Houston and the world

@@ -4,15 +4,15 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Career | Rupani Academy Houston",
+  title: "Career | Rupani Academy USA",
   description:
-    "Explore teaching career opportunities at Rupani Academy Houston.",
+    "Explore teaching career opportunities at Rupani Academy USA.",
 };
 
 const jobListings = [
   {
     title: "Primary Years Programme (PYP) Homeroom Teacher",
-    location: "Rupani Academy Houston",
+    location: "Rupani Academy USA",
     description:
       "Plan and deliver engaging, age-appropriate instruction for Grades 1–5. Develop learning experiences that build knowledge, skills, curiosity, and student agency. Integrate literacy, math, science, social studies, arts, and wellbeing. Use inquiry, discussion, projects, exploration, and technology. Differentiate instruction to meet diverse needs. Monitor progress through observation and assessment, provide feedback, and communicate with families. Maintain a safe, inclusive classroom with high expectations. Support social-emotional development, independence, and responsibility. Collaborate with colleagues and specialists. Participate in meetings, conferences, training, and school activities. Follow safeguarding, wellbeing, attendance, confidentiality, and conduct policies.",
     qualifications:
@@ -24,7 +24,7 @@ const jobListings = [
   },
   {
     title: "Middle Years Programme (MYP) Teacher",
-    location: "Rupani Academy Houston, Fort Bend, Houston",
+    location: "Rupani Academy USA",
     description:
       "Plan and deliver engaging, age-appropriate instruction for Grades 1–5. Develop learning experiences that build knowledge, skills, curiosity, and student agency. Integrate literacy, math, science, social studies, arts, and wellbeing. Use inquiry, discussion, projects, exploration, and technology. Differentiate instruction to meet diverse needs. Monitor progress through observation and assessment, provide feedback, and communicate with families. Maintain a safe, inclusive classroom with high expectations. Support social-emotional development, independence, and responsibility. Collaborate with colleagues and specialists. Participate in meetings, conferences, training, and school activities. Follow safeguarding, wellbeing, attendance, confidentiality, and conduct policies.",
     qualifications:

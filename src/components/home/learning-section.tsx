@@ -18,7 +18,7 @@ const learningPrinciples = [
   {
     number: "04",
     title: "A school community built together",
-    description: "We believe education is strongest when students, families, educators, and the wider community learn and work together. At Rupani Academy Houston, we aim to prepare young people for higher education and meaningful work and to help them become thoughtful, caring contributors wherever life takes them.",
+    description: "We believe education is strongest when students, families, educators, and the wider community learn and work together. At Rupani Academy USA, we aim to prepare young people for higher education and meaningful work and to help them become thoughtful, caring contributors wherever life takes them.",
   },
 ];
 
