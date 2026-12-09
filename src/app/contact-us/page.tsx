@@ -17,11 +17,11 @@ export default function ContactUsPage() {
         <section className="overflow-hidden bg-ink text-white">
           <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
-              <span aria-hidden="true" className="h-px w-8 bg-gold" />
+              {/* <span aria-hidden="true" className="h-px w-8 bg-gold" /> */}
               Contact Us
             </p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-              Let&apos;s start a conversation.
+              Let&apos;s start a conversation
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/75">
               Questions about admissions, campus visits, or life at Rupani

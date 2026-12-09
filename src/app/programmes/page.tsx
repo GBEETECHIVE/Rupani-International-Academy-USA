@@ -52,13 +52,13 @@ export default function ProgrammesPage() {
           <div className="mx-auto grid max-w-7xl items-center md:grid-cols-[0.95fr_1.05fr]">
             <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 md:py-10 lg:px-12 lg:py-12">
               <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-gold" />
+                {/* <span aria-hidden="true" className="h-px w-8 bg-gold" /> */}
                 The Rupani experience
               </p>
               <h1 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl xl:text-6xl">
-                One connected journey.
+                One connected journey
                 <span className="mt-1 block text-gold">
-                  A world of possibility.
+                  A world of possibility
                 </span>
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-white/80">
@@ -119,7 +119,7 @@ export default function ProgrammesPage() {
                   id="journey-heading"
                   className="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl"
                 >
-                  Three stages. A future taking shape.
+                  Three stage A future taking shape
                 </h2>
               </div>
               <p className="text-sm text-ink/60">

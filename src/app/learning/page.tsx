@@ -27,11 +27,11 @@ export default function LearningPage() {
           <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div className="max-w-2xl">
               <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
-                <span aria-hidden="true" className="h-px w-8 bg-[#a00119]" />
+                {/* <span aria-hidden="true" className="h-px w-8 bg-[#a00119]" /> */}
                 Learning
               </p>
               <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-                A journey that keeps unfolding.
+                A journey that keeps unfolding
               </h1>
               <p className="mt-5 text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
                 Learning begins before the first lesson, in a child’s wonder at

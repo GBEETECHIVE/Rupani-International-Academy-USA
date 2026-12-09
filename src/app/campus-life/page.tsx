@@ -38,11 +38,11 @@ export default function CampusLifePage() {
           <div className="mx-auto grid max-w-7xl items-center md:grid-cols-[1fr_1fr]">
             <div className="px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
               <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-gold" />
+                {/* <span aria-hidden="true" className="h-px w-8 bg-gold" /> */}
                 Campus life
               </p>
               <h1 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-                A place that speaks.
+                A place that speaks
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-white/80">
                 Before a lesson begins, a place can already be teaching. We

@@ -3,7 +3,6 @@ import Link from "next/link";
 
 const programmes = [
   {
-    grades: "Grades 1–5",
     title: "Build strong foundations",
     description:
       "Students build essential skills in reading, writing, mathematics, and exploration through guided learning, creative projects, experiments, and STEAM activities.",
@@ -11,7 +10,6 @@ const programmes = [
     alt: "A young learner building a colorful classroom project",
   },
   {
-    grades: "Grades 6–10",
     title: "Connect learning to life",
     description:
       "Students explore real-world challenges through interdisciplinary projects, research, and hands-on learning across science, technology, humanities, and the arts.",
@@ -19,7 +17,6 @@ const programmes = [
     alt: "Students collaborating on a hands-on robotics project",
   },
   {
-    grades: "Grades 11–12",
     title: "Prepare for what comes next",
     description:
       "Students deepen their academic knowledge, explore future pathways, and develop independence to pursue college, university, careers, entrepreneurship, technical education, and service.",
@@ -57,7 +54,7 @@ export function ProgramsSection() {
           <div className="grid gap-4 sm:grid-cols-3">
             {programmes.map((programme) => (
               <article
-                key={programme.grades}
+                key={programme.title}
                 className="h-full overflow-hidden rounded-xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="relative h-36 sm:h-32 lg:h-36">
@@ -70,9 +67,6 @@ export function ProgramsSection() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#C79C47]">
-                    {programme.grades}
-                  </p>
                   <h3 className="mt-2 text-sm font-bold leading-snug text-ink">
                     {programme.title}
                   </h3>

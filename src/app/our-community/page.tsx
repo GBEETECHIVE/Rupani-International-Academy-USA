@@ -19,13 +19,13 @@ export default function OurCommunityPage() {
           <div className="mx-auto grid max-w-7xl items-center md:grid-cols-[1fr_1fr]">
             <div className="px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
               <p className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
-                <span aria-hidden="true" className="h-px w-8 bg-gold" />
+                {/* <span aria-hidden="true" className="h-px w-8 bg-gold" /> */}
                 Our community
               </p>
               <h1 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-                We belong to Houston.
+                We belong to Houston
                 <span className="mt-1 block text-gold">
-                  And Houston belongs to us.
+                  And Houston belongs to us
                 </span>
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-white/80">

@@ -20,7 +20,7 @@ export function HeroSection() {
             RUPANI ACADEMY HOUSTON
           </p>
           <h1 className="max-w-xl font-display text-4xl leading-[1.08] sm:text-5xl xl:text-[3.55rem]">
-            Nurturing great minds for Houston and the world.
+            Nurturing great minds for Houston and the world
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-6 text-white/75">Our ambition is to be the best place in Houston to nurture great minds and generous hearts: learners who think deeply, act with integrity, and contribute with compassion.</p>
           <div className="mt-7 flex flex-wrap gap-3">

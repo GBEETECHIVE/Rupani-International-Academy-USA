@@ -11,64 +11,34 @@ export const metadata: Metadata = {
 
 const distinctiveFeatures = [
   {
-    title: "Learning Beyond the Classroom",
-    icon: "explore",
-    description:
-      "Education comes alive through exploration, experimentation, inquiry, and real-world projects. Students connect academic knowledge with practical applications, developing curiosity, critical thinking, creativity, and problem-solving skills that extend far beyond textbooks.",
-  },
-  {
-    title: "Internationally Minded Education",
+    title: "Internationally Minded, Real-World Learning",
     icon: "globe",
     description:
-      "Guided by the International Baccalaureate educational philosophy and Learner Profile, our approach nurtures knowledgeable, compassionate, principled, reflective, and open-minded individuals who are prepared to thrive in an interconnected world.",
+      "Inspired by the International Baccalaureate educational philosophy, our approach brings learning beyond textbooks through inquiry, experimentation, technology, and real-world projects. Students connect knowledge across subjects, develop critical thinking and creativity, and learn to solve problems with confidence and a global perspective.",
   },
   {
-    title: "Two Qualifications. One Powerful Head Start.",
+    title: "Two Qualifications. One Powerful Head Start",
     icon: "cap",
     description:
-      "Our senior academic pathway is being designed to enable students to graduate with both an International Baccalaureate Diploma and an Associate Degree, providing a stronger foundation for higher education, potential college credit savings, and future professional opportunities.",
+      "Our senior academic pathway is being designed to offer students the opportunity to graduate with both an International Baccalaureate Diploma and an Associate Degree. This distinctive pathway aims to give students an academic advantage, potential savings on university education, and a stronger foundation for future careers.",
   },
   {
-    title: "Signature Allied Health Pathway",
+    title: "From Classroom to Career",
     icon: "health",
     description:
-      "Our distinctive Allied Health pathway introduces students to the intersection of science, technology, healthcare, and human compassion. Through progressive learning and planned engagement with healthcare professionals, students discover career possibilities and develop an understanding of how their knowledge can improve lives.",
+      "Our Signature Allied Health Pathway connects science, technology, healthcare, and human compassion. Alongside planned opportunities for university engagement, professional mentorship, workplace visits, and career exploration, students will discover how their learning connects to real professions and future opportunities.",
   },
   {
-    title: "Leadership from Day One",
+    title: "Leadership, Character, and Service from Day One",
     icon: "lead",
     description:
-      "Leadership is not reserved for senior students. From their first day at school, students are encouraged to take initiative, express ideas, embrace responsibility, work collaboratively, and contribute to their communities. Leadership becomes a daily practice rather than an occasional opportunity.",
+      "We believe every child has the potential to lead and make a difference. From Grade 1 onward, students are encouraged to take initiative, communicate confidently, work together, and serve their communities. Leadership, compassion, integrity, and social responsibility become part of everyday school life.",
   },
   {
-    title: "Real-World Connections and Career Exploration",
-    icon: "network",
-    description:
-      "Through planned connections with universities, employers, healthcare professionals, and community organizations, students will gain exposure to professional environments, mentorship, workplace visits, and practical experiences that help them make informed decisions about their futures.",
-  },
-  {
-    title: "Connected Learning Across Disciplines",
-    icon: "connect",
-    description:
-      "Mathematics, science, technology, and language are brought together through meaningful learning experiences. Students learn to interpret evidence, investigate challenges, communicate effectively, and apply knowledge across disciplines to solve real-world problems.",
-  },
-  {
-    title: "Education of the Whole Child",
+    title: "Discovering Every Child's Potential",
     icon: "whole",
     description:
-      "Academic excellence is complemented by sports, performing arts, cultural experiences, creative expression, and extracurricular activities. Our approach supports intellectual, physical, emotional, social, and ethical development, allowing every student to discover and develop their individual strengths.",
-  },
-  {
-    title: "Character, Compassion, and Service",
-    icon: "heart",
-    description:
-      "We believe the true value of education lies in how knowledge is used to improve the lives of others. Through meaningful service, collaborative experiences, and everyday interactions, students develop empathy, integrity, social responsibility, and a lifelong commitment to contributing to society.",
-  },
-  {
-    title: "A Purposeful Journey from Grade 1 to Grade 12",
-    icon: "journey",
-    description:
-      "Every stage of education builds toward the next. Curiosity and discovery in the early years evolve into exploration and skill development in the middle years, followed by academic specialization, career preparation, and university readiness in the senior years.",
+      "Our journey from Grade 1 to Grade 12 combines academic excellence with sports, arts, music, robotics, coding, academic competitions, and enriching extracurricular experiences. We nurture the whole child, helping students discover their talents, develop life skills, and grow into confident, capable, and well-rounded individuals.",
   },
 ];
 
@@ -168,15 +138,15 @@ export default function AboutUsPage() {
       <SiteHeader />
       <main>
         <section className="overflow-hidden bg-[#faf7ef] px-6 py-12 text-ink sm:px-10 sm:py-16 lg:px-12 lg:py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
+          <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
             <div className="relative z-10">
               <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
-                <span aria-hidden="true" className="h-px w-8 bg-[#a00119]" />
+            
                 About Rupani Academy
               </p>
               <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-                THE THEORY
-                <span className="block text-[#a00119]">OF CHANGE</span>
+                THE THEORY{" "}
+                <span className="text-[#a00119]">OF CHANGE</span>
               </h1>
               <p className="mt-3 text-sm font-bold uppercase tracking-[0.14em] text-ink/60 sm:text-base">
                 Rupani Academy Houston, USA
@@ -200,8 +170,8 @@ export default function AboutUsPage() {
               </p>
             </div>
 
-            <div className="relative mx-auto w-full max-w-xl pb-8 pr-6 sm:pb-10 sm:pr-10">
-              <figure className="group relative h-[340px] overflow-hidden rounded-[2rem] shadow-xl sm:h-[440px]">
+            <div className="relative mx-auto flex w-full max-w-xl items-center pb-8 pr-6 sm:pb-10 sm:pr-10">
+              <figure className="group relative h-[340px] w-full overflow-hidden rounded-[2rem] shadow-xl sm:h-[440px]">
                 <Image
                   src="/images/students-campus.png"
                   alt="Students sharing ideas and learning together on campus"
@@ -244,6 +214,153 @@ export default function AboutUsPage() {
           </div>
         </section>
 
+        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+          <div className="mx-auto max-w-7xl">
+            <header className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
+                Our approach
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+                Learning that connects purpose with practice
+              </h2>
+            </header>
+
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+              <article className="group relative overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-lg sm:p-8">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf0ff] text-[#111c91] transition-colors duration-300 group-hover:bg-[#111c91] group-hover:text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7">
+                    <path d="M4 20V10m5 10V4m5 16v-7m5 7V7" />
+                    <path d="M2.5 20h19" />
+                  </svg>
+                </span>
+                <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[#a00119]">
+                  Academic depth
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">
+                  Practical learning
+                </h3>
+                <p className="mt-4 text-[15px] leading-7 text-ink/70">
+                  Our purpose is to bring academic depth together with
+                  practical, experience-based learning. Mathematics helps
+                  students read evidence; science opens windows into health and
+                  life; technology gives them tools to create; and language
+                  helps them listen, explain, and care.
+                </p>
+              </article>
+
+              <article className="group relative overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-lg sm:p-8">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fff0f3] text-[#a00119] transition-colors duration-300 group-hover:bg-[#a00119] group-hover:text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7">
+                    <circle cx="12" cy="5" r="2.5" />
+                    <circle cx="5" cy="18" r="2.5" />
+                    <circle cx="19" cy="18" r="2.5" />
+                    <path d="m10.7 7.2-4.4 8.6m7-8.6 4.4 8.6M7.5 18h9" />
+                  </svg>
+                </span>
+                <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[#a00119]">
+                  Real-world connections
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">
+                  Pathways come to life
+                </h3>
+                <p className="mt-4 text-[15px] leading-7 text-ink/70">
+                  Through connections with universities, health professionals,
+                  employers, and community organizations, students can see how
+                  knowledge is used and where their interests might lead.
+                  Projects, conversations, visits, mentoring, and practical
+                  experiences bring these connections to life.
+                </p>
+              </article>
+
+              <article className="group relative overflow-hidden rounded-3xl border border-ink/10 bg-[#fff4df] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-lg sm:p-8">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#805400] transition-colors duration-300 group-hover:bg-[#805400] group-hover:text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7">
+                    <path d="M5 21V4m0 1h12l-2.5 3L17 11H5" />
+                    <path d="m10 15 .7 1.4 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2L10 15Z" />
+                  </svg>
+                </span>
+                <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[#805400]">
+                  Leadership from day one
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">
+                  Responsibility &amp; growth
+                </h3>
+                <p className="mt-4 text-[15px] leading-7 text-ink/70">
+                  Leadership begins on the first day of school. Welcoming a
+                  classmate, asking a brave question, joining a team,
+                  performing on stage, or helping solve a shared problem is
+                  already learning to take responsibility and contribute.
+                  Every lesson, activity, and service experience supports
+                  human connection and growth.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white px-6 py-14 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
+            <article className="rounded-3xl bg-[#eaf0ff] p-6 text-[#14235f] sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#111c91]">
+                The IB Learner Profile
+              </p>
+              <p className="mt-4 text-[15px] leading-7">
+                The Learner Profile gives language to the people we hope our
+                students will become: inquirers and knowledgeable learners,
+                thinkers and communicators, principled and open-minded citizens,
+                caring risk-takers, balanced in their lives, and reflective
+                about their choices. These attributes live in our classrooms,
+                relationships, activities, and service to others.
+              </p>
+            </article>
+            <article className="rounded-3xl bg-[#fff0f3] p-6 text-[#7d1224] sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.16em]">
+                Allied Health
+              </p>
+              <p className="mt-4 text-[15px] leading-7">
+                Our Allied Health pathway brings the promise of Rupani learning
+                into focus. Students explore how science, technology,
+                communication, and compassion come together in supporting health
+                and wellbeing. Through practitioners and community partners,
+                they can discover roles behind care and imagine how their
+                strengths might serve individuals and families.
+              </p>
+            </article>
+            <article className="rounded-3xl bg-[#fff4df] p-6 text-[#805400] sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.16em]">
+                A Powerful Head Start
+              </p>
+              <p className="mt-4 text-[15px] leading-7">
+                Our senior pathway is being designed to enable students to
+                graduate with both an IB Diploma and an Associate Degree. This
+                combination of internationally recognized learning and
+                college-level achievement can provide a stronger start toward
+                university, professional training, and careers.
+              </p>
+            </article>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-5xl border-y border-gold/30 py-8 text-center">
+            <p className="mx-auto max-w-4xl text-[15px] leading-7 text-ink/70">
+              We see a kindred educational vision in schools such as Le Rosey,
+              where academics are enriched by arts, sport, culture, and service,
+              and in health-professions schools such as DeBakey, where learning
+              reaches toward the practice of care. These examples affirm our
+              belief that education should open many possibilities and help
+              students use their abilities in service of others.
+            </p>
+            <blockquote className="mx-auto mt-6 max-w-3xl">
+              <p className="font-display text-xl font-semibold leading-snug text-[#a00119] sm:text-2xl">
+                &ldquo;The future is what you leave behind you, shaped by every
+                one of your actions and your statements and your decisions.&rdquo;
+              </p>
+              <footer className="mt-3 text-sm text-ink/60">
+                Prince Rahim Aga Khan
+              </footer>
+            </blockquote>
+          </div>
+        </section>
+
         <section className="bg-ink px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-12">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
@@ -252,7 +369,7 @@ export default function AboutUsPage() {
                   One educational journey
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
-                  A lifetime of possibilities.
+                  A lifetime of possibilities
                 </h2>
               </div>
               <p className="max-w-2xl text-[15px] leading-7 text-white/70">
@@ -292,10 +409,10 @@ export default function AboutUsPage() {
           <div className="mx-auto max-w-7xl">
             <header className="mx-auto max-w-3xl text-center">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
-                Learning with purpose
+                Our Five Distinctive Features
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-                Our Distinctive Features
+                A distinctive education
               </h2>
               <p className="mt-4 text-[15px] leading-7 text-ink/65">
                 Explore the ideas and experiences that shape a Rupani education.
@@ -376,7 +493,7 @@ export default function AboutUsPage() {
                 Our Promise
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-                Preparing a generation to shape a better future.
+                Preparing a generation to shape a better future
               </h2>
               <p className="mt-5 text-[15px] leading-7 text-ink/70 sm:text-base">
                 At Rupani Academy Houston, we are preparing a generation that

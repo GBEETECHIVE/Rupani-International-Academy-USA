@@ -53,7 +53,7 @@ export default function InterestPage() {
               <h2 className="mt-4 font-display text-[25px] font-bold leading-[1.2]">
                 Your next chapter
                 <br />
-                starts with a conversation.
+                starts with a conversation
               </h2>
               <p className="mt-5 text-[14px] leading-[1.45] text-white/90">
                 Whether you’re exploring a place, planning a tour or asking

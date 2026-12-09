@@ -22,7 +22,7 @@ export function SiteFooter() {
             Admissions
           </p>
           <h2 className="max-w-xl font-display text-4xl leading-tight sm:text-5xl">
-            Your Future Starts Here.
+            Your Future Starts Here
           </h2>
           <p className="mt-3 max-w-lg text-xs leading-5 text-white/70">
             Discover an inclusive IB inspired learning community in Houston. Connect
