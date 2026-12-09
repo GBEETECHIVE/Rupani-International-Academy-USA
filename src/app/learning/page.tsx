@@ -151,7 +151,7 @@ export default function LearningPage() {
                 className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
               />
               <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
-                Learning opens pathways—and keeps opening doors.
+                Learning opens pathways and keeps opening doors.
               </figcaption>
             </figure>
 

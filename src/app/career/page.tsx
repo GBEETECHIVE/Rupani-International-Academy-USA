@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Career | Rupani Academy USA",
+  title: "Careers | Rupani Academy USA",
   description:
     "Explore teaching career opportunities at Rupani Academy USA.",
 };

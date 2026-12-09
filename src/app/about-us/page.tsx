@@ -144,21 +144,11 @@ export default function AboutUsPage() {
             
                 About Rupani Academy
               </p>
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-                THE THEORY{" "}
-                <span className="text-[#a00119]">OF CHANGE</span>
-              </h1>
-              <p className="mt-3 text-sm font-bold uppercase tracking-[0.14em] text-ink/60 sm:text-base">
-                Rupani Academy USA
-              </p>
               <blockquote className="mt-7 border-l-2 border-gold pl-5">
                 <p className="font-display text-xl italic leading-snug sm:text-2xl">
-                  &ldquo;the future is what you leave behind you&rdquo;
+                  Nahua (Aztec) “He is the path, the true way for others,”
                 </p>
-                <footer className="mt-2 text-sm leading-6 text-ink/60">
-                  Hazir Imam, Inauguration of the Aga Khan Academy Maputo in
-                  Maputo, Mozambique
-                </footer>
+              
               </blockquote>
               <p className="mt-7 max-w-2xl text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
                 Rupani Academy is a school for the journey from Grade 1 to Grade
@@ -338,26 +328,6 @@ export default function AboutUsPage() {
                 university, professional training, and careers.
               </p>
             </article>
-          </div>
-
-          <div className="mx-auto mt-10 max-w-5xl border-y border-gold/30 py-8 text-center">
-            <p className="mx-auto max-w-4xl text-[15px] leading-7 text-ink/70">
-              We see a kindred educational vision in schools such as Le Rosey,
-              where academics are enriched by arts, sport, culture, and service,
-              and in health-professions schools such as DeBakey, where learning
-              reaches toward the practice of care. These examples affirm our
-              belief that education should open many possibilities and help
-              students use their abilities in service of others.
-            </p>
-            <blockquote className="mx-auto mt-6 max-w-3xl">
-              <p className="font-display text-xl font-semibold leading-snug text-[#a00119] sm:text-2xl">
-                &ldquo;The future is what you leave behind you, shaped by every
-                one of your actions and your statements and your decisions.&rdquo;
-              </p>
-              <footer className="mt-3 text-sm text-ink/60">
-                Prince Rahim Aga Khan
-              </footer>
-            </blockquote>
           </div>
         </section>
 

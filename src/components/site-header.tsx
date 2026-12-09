@@ -15,7 +15,7 @@ const navigation: {
   { label: "Learning", href: "/learning" },
   { label: "Campus life", href: "/campus-life" },
   { label: "Our community", href: "/our-community" },
-  { label: "Career", href: "/career" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact-us" },
   // { label: "Admissions", href: "#admissions" },
   // { label: "News", href: "#stories" },
@@ -53,14 +53,14 @@ export function SiteHeader() {
           </p>
         </div>
 
-        <div className="hidden items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink/45 xl:flex">
+        {/* <div className="hidden items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink/45 xl:flex">
           <span>Parents</span>
           <span>Students</span>
           <span>Alumni</span>
           <Link href="/career" className="transition-colors hover:text-gold">
             Career
           </Link>
-        </div>
+        </div> */}
 
         <Link
           href="/school-interest-form"

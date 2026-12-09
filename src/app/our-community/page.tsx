@@ -91,7 +91,7 @@ export default function OurCommunityPage() {
                 respond. Through student-led service and community projects,
                 they put learning into action, share their skills, and reflect
                 on the difference they make. We want service to grow into a
-                lasting habit of contribution—one that prepares students to
+                lasting habit of contribution one that prepares students to
                 lead with humility, care, and purpose.
               </p>
             </div>

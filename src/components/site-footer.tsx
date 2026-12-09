@@ -8,7 +8,7 @@ const footerLinks = [
   { label: "Learning", href: "/learning" },
   { label: "Campus Life", href: "/campus-life" },
   { label: "Our community", href: "/our-community" },
-  { label: "Career", href: "/career" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact-us" },
   // { label: "Admissions", href: "#admissions" },
 ];
