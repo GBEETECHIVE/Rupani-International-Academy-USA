@@ -25,11 +25,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-5 py-3 sm:px-8 lg:px-10">
-        <Link href="/" aria-label="Rupani International Academy home" className="flex items-center gap-2.5">
+        <Link href="/" aria-label="Rupani Academy home" className="flex items-center gap-2.5">
           <span className="relative h-20 w-40 shrink-0">
             <Image
               src="/images/logo.png"
-              alt="Rupani International Academy USA"
+              alt="Rupani Academy USA"
               fill
               sizes="160px"
               className="object-contain"
@@ -52,15 +52,6 @@ export function SiteHeader() {
             Houston, USA
           </p>
         </div>
-
-        {/* <div className="hidden items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink/45 xl:flex">
-          <span>Parents</span>
-          <span>Students</span>
-          <span>Alumni</span>
-          <Link href="/career" className="transition-colors hover:text-gold">
-            Career
-          </Link>
-        </div> */}
 
         <Link
           href="/school-interest-form"

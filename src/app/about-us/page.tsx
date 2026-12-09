@@ -146,7 +146,7 @@ export default function AboutUsPage() {
               </p>
               <blockquote className="mt-7 border-l-2 border-gold pl-5">
                 <p className="font-display text-xl italic leading-snug sm:text-2xl">
-                  Nahua (Aztec) “He is the path, the true way for others,”
+                  “He is the path, the true way for others,” <br/>Nahua (Aztec) 
                 </p>
               
               </blockquote>
@@ -204,7 +204,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-8">
+        <section className="bg-paper px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-2">
           <div className="mx-auto max-w-7xl">
             <header className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">

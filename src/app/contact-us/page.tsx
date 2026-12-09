@@ -4,9 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Rupani International Academy",
+  title: "Contact Us | Rupani Academy",
   description:
-    "Contact Rupani International Academy in Houston with questions about admissions, campus visits, and our learning community.",
+    "Contact Rupani Academy in Houston with questions about admissions, campus visits, and our learning community.",
 };
 
 export default function ContactUsPage() {

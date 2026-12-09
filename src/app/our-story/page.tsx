@@ -3,9 +3,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Our Story | Rupani International Academy",
+  title: "Our Story | Rupani Academy",
   description:
-    "Discover the Houston roots and generational hope behind Rupani International Academy.",
+    "Discover the Houston roots and generational hope behind Rupani Academy.",
 };
 
 export default function OurStoryPage() {

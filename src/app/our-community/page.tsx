@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Our Community | Rupani International Academy",
+  title: "Our Community | Rupani Academy",
   description:
     "Discover how Rupani Academy connects students, families, educators, and Houston through shared learning and service.",
 };

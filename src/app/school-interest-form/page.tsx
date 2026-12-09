@@ -5,9 +5,9 @@ import { SiteHeader } from "@/components/site-header";
 import InterestForm from "../../components/school-interest-form";
 
 export const metadata: Metadata = {
-  title: "School Interest Form | Rupani International Academy",
+  title: "School Interest Form | Rupani Academy",
   description:
-    "Tell Rupani International Academy about your family and connect with our admissions team.",
+    "Tell Rupani Academy about your family and connect with our admissions team.",
 };
 
 export default function InterestPage() {
@@ -82,7 +82,7 @@ export default function InterestPage() {
         <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-[60px]">
           <div>
             <p className="font-display text-[22px] font-bold">
-              Rupani International Academy USA
+              Rupani Academy USA
             </p>
             <p className="mt-3 text-[13px] text-white/90">
               Houston, Texas, USA

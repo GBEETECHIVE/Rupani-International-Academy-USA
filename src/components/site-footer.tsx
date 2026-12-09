@@ -7,7 +7,7 @@ const footerLinks = [
   { label: "Programmes", href: "/programmes" },
   { label: "Learning", href: "/learning" },
   { label: "Campus Life", href: "/campus-life" },
-  { label: "Our community", href: "/our-community" },
+  { label: "Our Community", href: "/our-community" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact-us" },
   // { label: "Admissions", href: "#admissions" },
@@ -60,13 +60,13 @@ export function SiteFooter() {
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.3fr_3fr]">
           <Link
             href="/"
-            aria-label="Rupani International Academy home"
+            aria-label="Rupani Academy home"
             className="flex h-fit items-center gap-3"
           >
             <span className="relative h-24 w-48 shrink-0 overflow-hidden rounded-md bg-white p-1">
               <Image
                 src="/images/logo.png"
-                alt="Rupani International Academy USA"
+                alt="Rupani Academy USA"
                 fill
                 sizes="192px"
                 className="object-contain p-1"

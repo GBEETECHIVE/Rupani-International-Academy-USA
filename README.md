@@ -1,6 +1,6 @@
 # Rupani Academy USA
 
-A responsive landing page for Rupani International Academy, built with the Next.js App Router, TypeScript, and Tailwind CSS.
+A responsive landing page for Rupani Academy, built with the Next.js App Router, TypeScript, and Tailwind CSS.
 
 ## Getting started
 

@@ -42,7 +42,7 @@ export default function Home() {
             <div className="relative mx-auto h-64 w-full max-w-[260px] overflow-hidden rounded-xl">
               <Image
                 src="/images/student-portrait.png"
-                alt="A member of the Rupani International Academy community"
+                alt="A member of the Rupani Academy community"
                 fill
                 sizes="260px"
                 className="h-full w-full object-cover object-[center_30%]"

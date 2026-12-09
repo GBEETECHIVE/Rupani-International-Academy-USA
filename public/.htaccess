@@ -1,4 +1,4 @@
-# Rupani International Academy USA — static export (Next.js `output: "export"`)
+# Rupani Academy USA — static export (Next.js `output: "export"`)
 #
 # This lives in public/ so `next build` copies it into out/ on every build.
 # Do not create it in out/ by hand: `next build` wipes that directory.

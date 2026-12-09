@@ -9,7 +9,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Rupani International Academy | Houston, Texas",
+  title: "Rupani Academy | Houston, Texas",
   description:
     "An inclusive IB learning community in Houston where curiosity, compassion, and global perspectives help every learner thrive.",
 };
