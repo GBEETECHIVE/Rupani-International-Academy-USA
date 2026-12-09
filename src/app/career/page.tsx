@@ -13,6 +13,7 @@ const jobListings = [
   {
     title: "Primary Years Programme (PYP) Homeroom Teacher",
     location: "Rupani Academy Houston",
+    subjectAreas: [],
     description:
       "Plan and deliver engaging, age-appropriate instruction for Grades 1–5. Develop learning experiences that build knowledge, skills, curiosity, and student agency. Integrate literacy, math, science, social studies, arts, and wellbeing. Use inquiry, discussion, projects, exploration, and technology. Differentiate instruction to meet diverse needs. Monitor progress through observation and assessment, provide feedback, and communicate with families. Maintain a safe, inclusive classroom with high expectations. Support social-emotional development, independence, and responsibility. Collaborate with colleagues and specialists. Participate in meetings, conferences, training, and school activities. Follow safeguarding, wellbeing, attendance, confidentiality, and conduct policies.",
     qualifications:
@@ -25,8 +26,19 @@ const jobListings = [
   {
     title: "Middle Years Programme (MYP) Teacher",
     location: "Rupani Academy Houston, Fort Bend, Houston",
+    subjectAreas: [
+      { subject: "English / Language and Literature", count: "1" },
+      { subject: "Language Acquisition", count: "1" },
+      { subject: "Individuals and Societies", count: "1" },
+      { subject: "Mathematics", count: "1" },
+      { subject: "Design / Technology", count: "1" },
+      { subject: "Arts", count: "1" },
+      { subject: "Physical and Health Education", count: "1" },
+    ],
+    scienceSubjects: "Biology, Chemistry, and Physics — 1 each",
+    scienceNote: "With some flexibility in the lower grades.",
     description:
-      "Plan and deliver engaging, age-appropriate instruction for Grades 1–5. Develop learning experiences that build knowledge, skills, curiosity, and student agency. Integrate literacy, math, science, social studies, arts, and wellbeing. Use inquiry, discussion, projects, exploration, and technology. Differentiate instruction to meet diverse needs. Monitor progress through observation and assessment, provide feedback, and communicate with families. Maintain a safe, inclusive classroom with high expectations. Support social-emotional development, independence, and responsibility. Collaborate with colleagues and specialists. Participate in meetings, conferences, training, and school activities. Follow safeguarding, wellbeing, attendance, confidentiality, and conduct policies.",
+      "Plan and deliver engaging, age-appropriate instruction for Grades 6–10 in one or more subject areas. Develop learning experiences that build subject knowledge, skills, curiosity, and student agency. Use inquiry, discussion, projects, exploration, and technology. Differentiate instruction to meet diverse needs. Monitor progress through observation and assessment, provide feedback, and communicate with families. Maintain a safe, inclusive classroom with high expectations. Support social-emotional development, independence, and responsibility. Collaborate with colleagues and specialists. Participate in meetings, conferences, training, and school activities. Follow safeguarding, wellbeing, attendance, confidentiality, and conduct policies.",
     qualifications:
       "Bachelor’s degree in relevant subject/education; middle or secondary teaching experience; strong subject knowledge; effective classroom management, planning, assessment and communication skills; strong English; commitment to inclusion and collaboration.",
     employment: "August 2027 · Full-time employment",
@@ -191,6 +203,47 @@ export default function CareerPage() {
                       <p className="mt-4 text-sm leading-6 text-ink/75">
                         {job.description}
                       </p>
+
+                      {job.subjectAreas.length > 0 && (
+                        <section
+                          aria-labelledby="myp-subject-areas"
+                          className="mt-5 rounded-xl border border-gold/30 bg-[#fffaf0] p-4"
+                        >
+                          <h4
+                            id="myp-subject-areas"
+                            className="text-xs font-bold uppercase tracking-[0.12em] text-[#805400]"
+                          >
+                            Subject Areas
+                          </h4>
+                          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                            {job.subjectAreas.map(({ subject, count }) => (
+                              <li
+                                key={subject}
+                                className="flex items-center justify-between gap-3 rounded-lg border border-ink/10 bg-white px-3 py-2 text-xs text-ink/75"
+                              >
+                                <span>{subject}</span>
+                                <span className="shrink-0 rounded-full bg-[#a00119]/10 px-2 py-1 font-semibold text-[#a00119]">
+                                  {count}
+                                </span>
+                              </li>
+                            ))}
+                            <li className="rounded-lg border border-ink/10 bg-white px-3 py-2 text-xs text-ink/75">
+                              <div className="flex items-center justify-between gap-3">
+                                <span>Sciences</span>
+                                <span className="shrink-0 rounded-full bg-[#a00119]/10 px-2 py-1 font-semibold text-[#a00119]">
+                                  1 each
+                                </span>
+                              </div>
+                              <p className="mt-1">
+                                Biology, Chemistry, and Physics
+                              </p>
+                              <p className="mt-1 text-ink/55">
+                                With some flexibility in the lower grades.
+                              </p>
+                            </li>
+                          </ul>
+                        </section>
+                      )}
 
                       <h4 className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-ink/65">
                         Desired Qualifications

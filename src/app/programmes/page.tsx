@@ -251,7 +251,7 @@ export default function ProgrammesPage() {
                   6–10
                 </p>
               </div>
-              <div className="my-8 flex flex-1 flex-col justify-center">
+              {/* <div className="my-8 flex flex-1 flex-col justify-center">
                 <p className="w-fit text-xs font-semibold uppercase tracking-[0.14em] text-white underline decoration-2 underline-offset-4 decoration-[#fcbd03]">
                   Subject areas
                 </p>
@@ -287,16 +287,18 @@ export default function ProgrammesPage() {
                     </p>
                   </li>
                 </ul>
+              </div> */}
+              <div className="mt-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fcbd03]">
+                  The middle years
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
+                  Connect learning to life
+                </h2>
               </div>
             </div>
 
             <div className="order-2 flex flex-col p-6 sm:p-8 lg:p-10 md:order-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a00119]">
-                The middle years
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">
-                Connect learning to life
-              </h3>
               <p className="max-w-4xl text-base leading-7 text-ink/75">
                 As students grow, they deepen their understanding of subjects
                 and explore how ideas connect. They might investigate how a
