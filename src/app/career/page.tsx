@@ -41,58 +41,61 @@ export default function CareerPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="bg-paper px-6 py-12 text-ink sm:px-10 sm:py-16 lg:px-12 lg:py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-4xl">
-              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#a00119]">
-                {/* <span aria-hidden="true" className="h-px w-8 bg-[#a00119]" /> */}
-                Career
-              </p>
-              <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-                Rupani Academy Houston
-              </h1>
-              <p className="mt-3 text-xl font-semibold text-[#14235f] sm:text-2xl">
-                Inspired by International Baccalaureate Education
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-              <section className="rounded-3xl bg-white p-6 shadow-sm sm:p-8 lg:p-10">
-                <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold">
-                  We&apos;re Hiring
+        <section
+          id="career-hero"
+          aria-labelledby="career-heading"
+          className="relative isolate overflow-hidden bg-[#faf7ef] px-5 py-7 text-ink sm:px-8 sm:py-9 lg:px-12 lg:py-10"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute -right-24 -top-32 -z-10 size-80 rounded-full bg-gold/10 blur-3xl"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-40 -left-24 -z-10 size-80 rounded-full bg-[#a00119]/5 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-7xl">
+            <div className="grid items-stretch gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+              <section className="flex flex-col justify-center rounded-3xl border border-ink/5 bg-white p-5 shadow-[0_16px_50px_rgba(7,23,43,0.07)] sm:p-7 lg:p-8">
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#a00119]">
+                  {/* <span aria-hidden="true" className="h-px w-6 bg-[#a00119]" /> */}
+                  Career opportunities
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+                <h1
+                  id="career-heading"
+                  className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl"
+                >
                   Join our growing school community
-                </h2>
-                <p className="mt-5 text-[15px] leading-7 text-ink/75">
-                  We&apos;re excited to invite passionate and dedicated educators
-                  to join the Rupani Academy team.
+                </h1>
+                <p className="mt-2 text-sm font-semibold text-[#14235f]">
+                Inspired by International Baccalaureate Education
                 </p>
-                <p className="mt-6 text-[15px] leading-7 text-ink/75">
-                  If you&apos;re interested in inspiring young minds and being
-                  part of a growing, innovative school community, we&apos;d love
-                  to hear from you!
+                <p className="mt-4 max-w-2xl text-sm leading-6 text-ink/75 sm:text-[15px]">
+                  We&apos;re excited to invite passionate and dedicated
+                  educators to join our team. If you&apos;re interested in
+                  inspiring young minds and being part of an innovative,
+                  growing school community, we&apos;d love to hear from you.
                 </p>
                 <a
                   href="#open-positions"
-                  className="mt-7 inline-flex items-center gap-3 rounded-full bg-gold px-6 py-3 text-sm font-bold uppercase tracking-wide text-ink transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="mt-5 inline-flex w-fit items-center gap-3 rounded-full bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-ink transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   View open positions
                   <span aria-hidden="true">↓</span>
                 </a>
               </section>
 
-              <aside className="flex flex-col justify-between rounded-3xl bg-ink p-6 text-white sm:p-8 lg:p-10">
+              <aside className="flex flex-col justify-between rounded-3xl bg-ink p-5 text-white shadow-[0_16px_50px_rgba(7,23,43,0.14)] sm:p-7 lg:p-8">
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Help us grow
                   </p>
-                  <p className="mt-5 text-[15px] leading-7 text-white/80">
+                  <p className="mt-3 text-sm leading-6 text-white/80">
                     Please share this opportunity with qualified teachers and
                     your professional network who may be interested. We&apos;d
                     really appreciate your support!
                   </p>
-                  <figure className="relative mt-6 h-48 overflow-hidden rounded-2xl sm:h-56">
+                  <figure className="relative mt-4 h-36 overflow-hidden rounded-2xl sm:h-44 lg:h-40">
                     <Image
                       src="/images/students-classroom.jpg"
                       alt="Students learning together in a classroom"
@@ -102,7 +105,7 @@ export default function CareerPage() {
                     />
                   </figure>
                 </div>
-                <p className="mt-10 font-display text-2xl font-semibold leading-snug text-gold sm:text-3xl">
+                <p className="mt-4 font-display text-xl font-semibold leading-snug text-gold sm:text-2xl">
                   Join us in nurturing minds, inspiring purpose, and shaping
                   leaders!
                 </p>
