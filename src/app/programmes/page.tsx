@@ -107,9 +107,9 @@ export default function ProgrammesPage() {
               <span className="absolute right-4 top-4 rounded-full border border-white/40 bg-ink/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white backdrop-blur sm:right-6 sm:top-6">
                 Grades 1–12
               </span>
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 Learning through curiosity, creativity, and action.
-              </figcaption>
+              </figcaption> */}
             </figure>
           </div>
         </section>
@@ -452,9 +452,9 @@ export default function ProgrammesPage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 Knowledge and skills put to work for others.
-              </figcaption>
+              </figcaption> */}
             </figure>
           </div>
         </section>

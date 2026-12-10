@@ -49,9 +49,9 @@ export function HeroSection() {
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
-          <p className="absolute bottom-5 left-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white drop-shadow">
+          {/* <p className="absolute bottom-5 left-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white drop-shadow">
             A place to belong. A future to shape.
-          </p>
+          </p> */}
         </div>
       </div>
 

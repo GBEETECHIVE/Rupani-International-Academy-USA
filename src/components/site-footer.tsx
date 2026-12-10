@@ -39,7 +39,7 @@ export function SiteFooter() {
               href="/contact-us"
               className="rounded-full border border-white/50 px-5 py-3 text-sm font-bold uppercase tracking-wide transition-colors hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Schedule a visit
+              Schedule a Meeting
             </Link>
           </div>
         </div>
@@ -139,7 +139,7 @@ export function SiteFooter() {
 
         <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[9px] text-white/50 sm:flex-row sm:justify-between">
           <p>© 2026 Rupani Academy USA</p>
-          <p>
+          {/* <p>
             <Link
               href="/privacy-policy"
               className="text-gold underline underline-offset-2 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
@@ -153,7 +153,7 @@ export function SiteFooter() {
             >
               Terms of use
             </Link>
-          </p>
+          </p> */}
         </div>
 
         <div className="mx-auto mt-4 max-w-7xl border-t border-dashed border-white/25 pt-4 text-center text-base text-white/50">

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const jobListings = [
   {
-    title: "Primary Years Programme (PYP) Homeroom Teacher",
+    title: "Primary Years Programme (PYP) Homeroom Teacher (GRADE 1–5)",
     location: "Rupani Academy Houston",
     subjectAreas: [],
     description:

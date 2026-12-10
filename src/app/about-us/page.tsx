@@ -146,7 +146,7 @@ export default function AboutUsPage() {
               </p>
               <blockquote className="mt-7 border-l-2 border-gold pl-5">
                 <p className="font-display text-xl italic leading-snug sm:text-2xl">
-                  “He is the path, the true way for others,” <br/>Nahua (Aztec) 
+                  “He is the path, the true way for others.” <br/>Nahua (Aztec) 
                 </p>
               
               </blockquote>
@@ -174,14 +174,14 @@ export default function AboutUsPage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
                 />
-                <figcaption className="absolute bottom-5 left-5 right-5 text-white sm:bottom-7 sm:left-7">
+                {/* <figcaption className="absolute bottom-5 left-5 right-5 text-white sm:bottom-7 sm:left-7">
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Learn together. Grow together.
                   </p>
                   <p className="mt-1 font-display text-xl font-semibold sm:text-2xl">
                     A journey shaped by possibility
                   </p>
-                </figcaption>
+                </figcaption> */}
               </figure>
               <figure className="absolute bottom-0 -right-8 h-32 w-40 overflow-hidden rounded-2xl border-4 border-[#faf7ef] shadow-lg sm:-right-12 sm:h-40 sm:w-52">
                 <Image
@@ -440,9 +440,9 @@ export default function AboutUsPage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-wide text-ink">
+              {/* <figcaption className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-wide text-ink">
                 Knowledge in service of others
-              </figcaption>
+              </figcaption> */}
             </figure>
             <div className="p-6 sm:p-10 lg:p-12">
               <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-[#a00119]">

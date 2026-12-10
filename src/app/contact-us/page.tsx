@@ -50,10 +50,10 @@ export default function ContactUsPage() {
                     +1 713-777-5059
                   </a>
                   <a
-                    href="mailto:info@rupaniacademyusa.com"
+                    href="mailto:contact@rupaniacademyusa.com"
                     className="block break-all font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-[#a67a2c]"
                   >
-                    info@rupaniacademyusa.com
+                    contact@rupaniacademyusa.com
                   </a>
                 </address>
               </div>

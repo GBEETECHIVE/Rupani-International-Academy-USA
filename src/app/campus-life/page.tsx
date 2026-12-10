@@ -74,9 +74,9 @@ export default function CampusLifePage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 Spaces that invite us to pause, notice, and wonder.
-              </figcaption>
+              </figcaption> */}
             </figure>
           </div>
         </section>
@@ -138,9 +138,9 @@ export default function CampusLifePage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 Imagine, create, practice, and move with purpose.
-              </figcaption>
+              </figcaption> */}
             </figure>
           </div>
         </section>
@@ -159,9 +159,9 @@ export default function CampusLifePage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 A shared place to grow, contribute, and belong.
-              </figcaption>
+              </figcaption> */}
             </figure>
 
             <div className="max-w-2xl">

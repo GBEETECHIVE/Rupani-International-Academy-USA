@@ -57,9 +57,9 @@ export default function OurCommunityPage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 A community shaped by the people who make it.
-              </figcaption>
+              </figcaption> */}
             </figure>
           </div>
         </section>
@@ -108,9 +108,9 @@ export default function OurCommunityPage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 Students, families, and educators learning side by side.
-              </figcaption>
+              </figcaption> */}
             </figure>
           </div>
         </section>
@@ -129,9 +129,9 @@ export default function OurCommunityPage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
+              {/* <figcaption className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:px-5">
                 Real connections open doors to new possibilities.
-              </figcaption>
+              </figcaption> */}
             </figure>
 
             <div className="max-w-3xl">
@@ -174,10 +174,6 @@ export default function OurCommunityPage() {
               build something together, a school becomes part of the city’s
               living story.
             </blockquote>
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-white/75">
-              We belong to Houston, and Houston belongs to us: a shared home, a
-              shared responsibility, and a future we shape together.
-            </p>
           </div>
         </section>
       </main>
