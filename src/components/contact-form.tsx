@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-const TO = "info@rupaniacademyusa.com";
+const TO = "contact@rupaniacademyusa.com";
 const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -10,6 +10,7 @@ type Status = "idle" | "sending" | "success" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [nameValue, setNameValue] = useState("");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,6 +25,18 @@ export function ContactForm() {
 
     if (!name || !email || !message) {
       setError("Please complete all required fields.");
+      setStatus("error");
+      return;
+    }
+
+    if (!/^[\p{L} ]+$/u.test(name)) {
+      setError("Name can contain letters and spaces only.");
+      setStatus("error");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}$/u.test(email)) {
+      setError("Enter a valid email address with a domain extension.");
       setStatus("error");
       return;
     }
@@ -55,6 +68,7 @@ export function ContactForm() {
       }
 
       form.reset();
+      setNameValue("");
       setStatus("success");
     } catch (submitError) {
       setError(
@@ -77,6 +91,10 @@ export function ContactForm() {
       <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-[#a67a2c]">
         Send a message
       </p>
+      <p className="mb-5 text-xs text-ink/60">
+        Fields marked <span className="font-bold text-[#a00119]">*</span> are
+        required.
+      </p>
 
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label>
@@ -87,7 +105,7 @@ export function ContactForm() {
 
       <div className="grid gap-5">
         <label htmlFor="name" className="text-sm font-semibold text-ink">
-          Name
+          Name <span className="text-[#a00119]" aria-hidden="true">*</span>
           <input
             id="name"
             name="name"
@@ -95,12 +113,16 @@ export function ContactForm() {
             required
             autoComplete="name"
             placeholder="Your full name"
+            value={nameValue}
+            onChange={(event) =>
+              setNameValue(event.currentTarget.value.replace(/[^\p{L} ]/gu, ""))
+            }
             className={inputClassName}
           />
         </label>
 
         <label htmlFor="email" className="text-sm font-semibold text-ink">
-          Email
+          Email <span className="text-[#a00119]" aria-hidden="true">*</span>
           <input
             id="email"
             name="email"
@@ -113,7 +135,7 @@ export function ContactForm() {
         </label>
 
         <label htmlFor="message" className="text-sm font-semibold text-ink">
-          Message
+          Message <span className="text-[#a00119]" aria-hidden="true">*</span>
           <textarea
             id="message"
             name="message"

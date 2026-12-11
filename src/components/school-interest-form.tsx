@@ -1,13 +1,17 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import {
+  useRef,
+  useState,
+  type ChangeEventHandler,
+  type FormEvent,
+} from "react";
 
 const TO = "info@rupaniacademyusa.com";
 const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
 
 const referralOptions = [
   "Facebook",
-  "Instagram",
   "Referral",
   "Flyer",
   "Office Visit",
@@ -33,6 +37,135 @@ const childAgeOptions = [
   }),
 ];
 
+const countryOptions = [
+  {
+    value: "United States",
+    nationality: "American",
+    cities: ["Houston", "Austin", "Dallas", "San Antonio", "New York", "Los Angeles", "Chicago"],
+  },
+  {
+    value: "India",
+    nationality: "Indian",
+    cities: ["Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Chennai", "Kolkata"],
+  },
+  {
+    value: "Pakistan",
+    nationality: "Pakistani",
+    cities: ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad"],
+  },
+  {
+    value: "Bangladesh",
+    nationality: "Bangladeshi",
+    cities: ["Dhaka", "Chattogram", "Khulna", "Rajshahi"],
+  },
+  {
+    value: "Canada",
+    nationality: "Canadian",
+    cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"],
+  },
+  {
+    value: "United Kingdom",
+    nationality: "British",
+    cities: ["London", "Birmingham", "Manchester", "Glasgow", "Edinburgh"],
+  },
+  {
+    value: "United Arab Emirates",
+    nationality: "Emirati",
+    cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"],
+  },
+  {
+    value: "Saudi Arabia",
+    nationality: "Saudi",
+    cities: ["Riyadh", "Jeddah", "Mecca", "Medina"],
+  },
+  {
+    value: "Qatar",
+    nationality: "Qatari",
+    cities: ["Doha", "Al Rayyan", "Al Wakrah"],
+  },
+  {
+    value: "Kuwait",
+    nationality: "Kuwaiti",
+    cities: ["Kuwait City", "Hawalli", "Salmiya"],
+  },
+  {
+    value: "Nepal",
+    nationality: "Nepali",
+    cities: ["Kathmandu", "Pokhara", "Lalitpur", "Biratnagar"],
+  },
+  {
+    value: "Sri Lanka",
+    nationality: "Sri Lankan",
+    cities: ["Colombo", "Kandy", "Galle", "Negombo"],
+  },
+  {
+    value: "Australia",
+    nationality: "Australian",
+    cities: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"],
+  },
+  {
+    value: "New Zealand",
+    nationality: "New Zealander",
+    cities: ["Auckland", "Wellington", "Christchurch", "Hamilton"],
+  },
+  {
+    value: "China",
+    nationality: "Chinese",
+    cities: ["Beijing", "Shanghai", "Guangzhou", "Shenzhen", "Chengdu"],
+  },
+  {
+    value: "Japan",
+    nationality: "Japanese",
+    cities: ["Tokyo", "Osaka", "Kyoto", "Yokohama", "Nagoya"],
+  },
+  {
+    value: "Germany",
+    nationality: "German",
+    cities: ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne"],
+  },
+  {
+    value: "France",
+    nationality: "French",
+    cities: ["Paris", "Marseille", "Lyon", "Toulouse", "Nice"],
+  },
+  {
+    value: "Nigeria",
+    nationality: "Nigerian",
+    cities: ["Lagos", "Abuja", "Kano", "Ibadan"],
+  },
+  {
+    value: "Kenya",
+    nationality: "Kenyan",
+    cities: ["Nairobi", "Mombasa", "Kisumu", "Nakuru"],
+  },
+  {
+    value: "South Africa",
+    nationality: "South African",
+    cities: ["Johannesburg", "Cape Town", "Durban", "Pretoria"],
+  },
+  {
+    value: "Mexico",
+    nationality: "Mexican",
+    cities: ["Mexico City", "Guadalajara", "Monterrey", "Puebla"],
+  },
+  {
+    value: "Brazil",
+    nationality: "Brazilian",
+    cities: ["São Paulo", "Rio de Janeiro", "Brasília", "Salvador"],
+  },
+  {
+    value: "Other",
+    nationality: "Other",
+    cities: [],
+  },
+] as const;
+
+const namePattern = /^[\p{L} ]+$/u;
+const emailPattern = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}$/u;
+const phonePattern = /^\d+$/;
+const filterLettersAndSpaces = (value: string) =>
+  value.replace(/[^\p{L} ]/gu, "").replace(/ {2,}/g, " ");
+
 const labelClassName = "block text-[13px] font-semibold leading-5 text-ink";
 
 const inputBase =
@@ -44,12 +177,18 @@ function FormInput({
   placeholder,
   type = "text",
   required = true,
+  value,
+  onChange,
+  inputMode,
 }: {
   id: string;
   label: string;
   placeholder: string;
   type?: "text" | "email" | "tel";
   required?: boolean;
+  value?: string;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+  inputMode?: "numeric";
 }) {
   return (
     <label htmlFor={id} className={labelClassName}>
@@ -65,6 +204,9 @@ function FormInput({
         type={type}
         placeholder={placeholder}
         required={required}
+        value={value}
+        onChange={onChange}
+        inputMode={inputMode}
         className={`${inputBase} h-[41px] font-normal`}
       />
     </label>
@@ -86,6 +228,18 @@ export default function InterestForm() {
   const [activeStep, setActiveStep] = useState(1);
   const [error, setError] = useState("");
   const [gmailUrl, setGmailUrl] = useState("");
+  const [guardianName, setGuardianName] = useState("");
+  const [stateName, setStateName] = useState("");
+  const [primaryPhone, setPrimaryPhone] = useState("");
+  const [alternativePhone, setAlternativePhone] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [country, setCountry] = useState("");
+  const [otherCountry, setOtherCountry] = useState("");
+  const [city, setCity] = useState("");
+  const [otherCity, setOtherCity] = useState("");
+  const selectedCountry = countryOptions.find(
+    (option) => option.value === country
+  );
 
   function navigateToStep(targetStep: number) {
     if (targetStep <= activeStep) {
@@ -101,6 +255,42 @@ export default function InterestForm() {
     const currentSection = formRef.current?.querySelector<HTMLElement>(
       `[data-step="${activeStep}"]`
     );
+    if (activeStep === 1) {
+      const nameInput =
+        currentSection?.querySelector<HTMLInputElement>("#guardian-name");
+      const value = nameInput?.value.trim() || "";
+      nameInput?.setCustomValidity(
+        namePattern.test(value)
+          ? ""
+          : "Enter a name using letters and spaces only."
+      );
+    }
+    if (activeStep === 2) {
+      const stateInput =
+        currentSection?.querySelector<HTMLInputElement>("#state");
+      const stateValue = stateInput?.value.trim() || "";
+      stateInput?.setCustomValidity(
+        namePattern.test(stateValue)
+          ? ""
+          : "Enter a state using letters and spaces only."
+      );
+      const emailInput =
+        currentSection?.querySelector<HTMLInputElement>("#email");
+      const value = emailInput?.value.trim() || "";
+      emailInput?.setCustomValidity(
+        emailPattern.test(value)
+          ? ""
+          : "Enter an email address with @ and a domain extension, such as .com or .org."
+      );
+      const postalCodeInput =
+        currentSection?.querySelector<HTMLInputElement>("#postal-code");
+      const postalCodeValue = postalCodeInput?.value.trim() || "";
+      postalCodeInput?.setCustomValidity(
+        !postalCodeValue || phonePattern.test(postalCodeValue)
+          ? ""
+          : "Postal code can contain digits only."
+      );
+    }
     const firstInvalidField = currentSection?.querySelector<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
     >("input:invalid, select:invalid, textarea:invalid");
@@ -124,6 +314,56 @@ export default function InterestForm() {
     // Honeypot: real visitors never fill this hidden field
     if (d.get("_honey")) return;
 
+    const raw = (key: string) => String(d.get(key) || "").trim();
+    const get = (key: string) => raw(key) || "-";
+    const submittedName = raw("guardian-name");
+    const submittedState = raw("state");
+    const email = raw("email");
+    const submittedPrimaryPhone = raw("primary-phone");
+    const submittedAlternativePhone = raw("alternative-phone");
+    const submittedPostalCode = raw("postal-code");
+
+    if (!namePattern.test(submittedName)) {
+      setError("Enter a name using letters and spaces only.");
+      setStatus("error");
+      setActiveStep(1);
+      return;
+    }
+
+    if (!namePattern.test(submittedState)) {
+      setError("Enter a state using letters and spaces only.");
+      setStatus("error");
+      setActiveStep(2);
+      return;
+    }
+
+    if (!emailPattern.test(email)) {
+      setError(
+        "Enter an email address with @ and a domain extension, such as .com or .org."
+      );
+      setStatus("error");
+      setActiveStep(2);
+      return;
+    }
+
+    if (
+      !phonePattern.test(submittedPrimaryPhone) ||
+      (submittedAlternativePhone &&
+        !phonePattern.test(submittedAlternativePhone))
+    ) {
+      setError("Phone numbers can contain digits only.");
+      setStatus("error");
+      setActiveStep(2);
+      return;
+    }
+
+    if (!phonePattern.test(submittedPostalCode)) {
+      setError("Postal code can contain digits only.");
+      setStatus("error");
+      setActiveStep(2);
+      return;
+    }
+
     const selectedInterests = d.getAll("interests").map(String);
     if (selectedInterests.length === 0) {
       setError("Please select at least one area of interest.");
@@ -135,7 +375,6 @@ export default function InterestForm() {
     setStatus("sending");
     setError("");
 
-    const get = (k: string) => String(d.get(k) || "").trim() || "-";
     const interests = selectedInterests.join(", ");
     const childDetails: Record<string, string> = {};
     const childGrades: string[] = [];
@@ -160,11 +399,11 @@ export default function InterestForm() {
       ...childDetails,
       "Primary Phone Number": get("primary-phone"),
       "Alternative Phone Number": get("alternative-phone"),
-      Email: get("email"),
+      Email: email,
       "Street Address": get("street-address"),
-      City: get("city"),
+      City: get("city") === "__other__" ? get("other-city") : get("city"),
       "State": get("state"),
-      Country: get("country"),
+      Country: get("country") === "Other" ? get("other-country") : get("country"),
       "Postal / ZIP Code": get("postal-code"),
       "How they heard about us": get("referral"),
       "Interested in": interests,
@@ -196,6 +435,15 @@ export default function InterestForm() {
       form.reset();
       setChildCount(1);
       setActiveStep(1);
+      setGuardianName("");
+      setStateName("");
+      setPrimaryPhone("");
+      setAlternativePhone("");
+      setPostalCode("");
+      setCountry("");
+      setOtherCountry("");
+      setCity("");
+      setOtherCity("");
       setStatus("success");
     } catch (err) {
       if (err instanceof TypeError) {
@@ -309,7 +557,7 @@ export default function InterestForm() {
         </p>
         <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
           <label htmlFor="guardian-title" className={labelClassName}>
-            Title (Mr./Mrs.):
+            Title (Mr./Mrs./Ms.):
             <span aria-hidden="true" className="ml-1 text-red-600">
               *
             </span>
@@ -325,12 +573,17 @@ export default function InterestForm() {
               </option>
               <option value="Mr.">Mr.</option>
               <option value="Mrs.">Mrs.</option>
+              <option value="Ms.">Ms.</option>
             </select>
           </label>
           <FormInput
             id="guardian-name"
             label="Parent /Guardian Name:"
             placeholder="Enter parent or guardian’s full name"
+            value={guardianName}
+            onChange={(event) =>
+              setGuardianName(filterLettersAndSpaces(event.currentTarget.value))
+            }
           />
           <label htmlFor="child-count" className={labelClassName}>
             Number of Children:
@@ -352,11 +605,6 @@ export default function InterestForm() {
               ))}
             </select>
           </label>
-          <FormInput
-            id="nationality"
-            label="Nationality:"
-            placeholder="Enter nationality"
-          />
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {Array.from({ length: childCount }, (_, index) => {
@@ -442,15 +690,27 @@ export default function InterestForm() {
           <FormInput
             id="primary-phone"
             label="Primary Phone Number:"
-            placeholder="Include country code"
+            placeholder="Digits only, including country code"
             type="tel"
+            value={primaryPhone}
+            inputMode="numeric"
+            onChange={(event) =>
+              setPrimaryPhone(event.currentTarget.value.replace(/\D/g, ""))
+            }
           />
           <FormInput
             id="alternative-phone"
             label="Alternative Phone Number:"
-            placeholder="Include country code"
+            placeholder="Digits only, including country code"
             type="tel"
             required={false}
+            value={alternativePhone}
+            inputMode="numeric"
+            onChange={(event) =>
+              setAlternativePhone(
+                event.currentTarget.value.replace(/\D/g, "")
+              )
+            }
           />
           <FormInput
             id="email"
@@ -465,29 +725,128 @@ export default function InterestForm() {
             placeholder="Enter your street address"
             required
           />
-          <FormInput
-            id="city"
-            label="City:"
-            placeholder="Enter your city"
-            required
-          />
+          <label htmlFor="country" className={labelClassName}>
+            Country:
+            <span aria-hidden="true" className="ml-1 text-red-600">
+              *
+            </span>
+            <select
+              id="country"
+              name="country"
+              value={country}
+              onChange={(event) => {
+                setCountry(event.currentTarget.value);
+                setCity("");
+                setOtherCity("");
+              }}
+              required
+              className={`${inputBase} h-11 font-normal`}
+            >
+              <option value="" disabled>
+                Select country
+              </option>
+              {countryOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.value}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label htmlFor="nationality" className={labelClassName}>
+            Nationality:
+            <span aria-hidden="true" className="ml-1 text-red-600">
+              *
+            </span>
+            <select
+              id="nationality"
+              name="nationality"
+              value={selectedCountry?.nationality ?? ""}
+              required={Boolean(country)}
+              disabled={!country}
+              className={`${inputBase} h-11 font-normal`}
+            >
+              <option value="" disabled>
+                {country ? "Select nationality" : "Choose a country first"}
+              </option>
+              {selectedCountry && (
+                <option value={selectedCountry.nationality}>
+                  {selectedCountry.nationality}
+                </option>
+              )}
+            </select>
+          </label>
+          {country === "Other" && (
+            <FormInput
+              id="other-country"
+              label="Enter Country:"
+              placeholder="Enter your country"
+              value={otherCountry}
+              onChange={(event) =>
+                setOtherCountry(filterLettersAndSpaces(event.currentTarget.value))
+              }
+            />
+          )}
+          <label htmlFor="city" className={labelClassName}>
+            City:
+            <span aria-hidden="true" className="ml-1 text-red-600">
+              *
+            </span>
+            <select
+              id="city"
+              name="city"
+              value={city}
+              onChange={(event) => {
+                setCity(event.currentTarget.value);
+                setOtherCity("");
+              }}
+              required
+              disabled={!country}
+              className={`${inputBase} h-11 font-normal`}
+            >
+              <option value="" disabled>
+                {country ? "Select city" : "Choose a country first"}
+              </option>
+              {selectedCountry?.cities.map((cityOption) => (
+                <option key={cityOption} value={cityOption}>
+                  {cityOption}
+                </option>
+              ))}
+              {country && (
+                <option value="__other__">Other (enter city)</option>
+              )}
+            </select>
+          </label>
+          {city === "__other__" && (
+            <FormInput
+              id="other-city"
+              label="Enter City:"
+              placeholder="Enter your city"
+              value={otherCity}
+              onChange={(event) =>
+                setOtherCity(filterLettersAndSpaces(event.currentTarget.value))
+              }
+            />
+          )}
           <FormInput
             id="state"
             label="State:"
             placeholder="Enter your state"
             required
-          />
-          <FormInput
-            id="country"
-            label="Country:"
-            placeholder="Enter your country"
-            required
+            value={stateName}
+            onChange={(event) =>
+              setStateName(filterLettersAndSpaces(event.currentTarget.value))
+            }
           />
           <FormInput
             id="postal-code"
             label="Postal /ZIP Code:"
-            placeholder="Enter your postal or ZIP code"
+            placeholder="Digits only"
             required
+            value={postalCode}
+            inputMode="numeric"
+            onChange={(event) =>
+              setPostalCode(event.currentTarget.value.replace(/\D/g, ""))
+            }
           />
         </div>
       </section>

@@ -28,6 +28,14 @@ const stages = [
   },
 ];
 
+const distinctiveFeatures = [
+  "Internationally Minded, Real-World Learning",
+  "Two Qualifications. One Powerful Head Start",
+  "From Classroom to Career",
+  "Leadership, Character, and Service from Day One",
+  "Discovering Every Child's Potential",
+];
+
 const lifeSkills = [
   "Communication",
   "Collaboration",
@@ -111,6 +119,40 @@ export default function ProgrammesPage() {
                 Learning through curiosity, creativity, and action.
               </figcaption> */}
             </figure>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="features-heading"
+          className="bg-paper px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl rounded-[2rem] bg-ink px-6 py-8 text-white shadow-lg sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+            <h2
+              id="features-heading"
+              className="font-display text-3xl font-semibold leading-tight sm:text-4xl"
+            >
+              Our Five Distinctive Features
+            </h2>
+            <ol className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {distinctiveFeatures.map((feature, index) => (
+                <li key={feature} className="group min-w-0">
+                  <div className="flex items-center gap-3">
+                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-ink font-display text-sm font-bold text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-ink motion-reduce:transition-none">
+                      0{index + 1}
+                    </span>
+                    {index < distinctiveFeatures.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-px flex-1 bg-white/15 transition-colors duration-300 group-hover:bg-gold/60 xl:block motion-reduce:transition-none"
+                      />
+                    )}
+                  </div>
+                  <h3 className="mt-4 font-display text-base font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-gold motion-reduce:transition-none">
+                    {feature}
+                  </h3>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

@@ -114,7 +114,6 @@ export function SiteFooter() {
               Follow our community
             </h3>
             <p className="text-[10px] text-white/70">
-              Instagram <span className="mx-1.5 text-white/30">·</span>{" "}
               <a
                 href="https://www.linkedin.com/company/rupani-academy-houston/"
                 target="_blank"
@@ -123,7 +122,6 @@ export function SiteFooter() {
               >
                 LinkedIn
               </a>{" "}
-              <span className="mx-1.5 text-white/30">·</span> YouTube{" "}
               <span className="mx-1.5 text-white/30">·</span>{" "}
               <a
                 href="https://www.facebook.com/profile.php?id=61596603193717"

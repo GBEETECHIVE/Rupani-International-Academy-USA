@@ -31,7 +31,7 @@ export function HeroSection() {
               Explore our approach <span aria-hidden="true">→</span>
             </Link>
             <Link
-              href="#campus"
+              href="/school-interest-form"
               className="rounded-full border border-white/50 px-5 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Register your interest
